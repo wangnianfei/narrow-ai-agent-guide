@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="440" viewBox="0 0 1360 440">
+  
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-soft { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .h2-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #f8fafc; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1e293b; }
+      .h3-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #f8fafc; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #334155; }
+      .body-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #cbd5e1; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #475569; }
+      .small-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #94a3b8; }
+      .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .mono-light { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #e2e8f0; }
+      .mono-sky { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #38bdf8; }
+      .mono-mint { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #34d399; }
+      .mono-gold { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #fbbf24; }
+      .mono-pink { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #f472b6; }
+      .badge-text { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1360" height="440" class="bg"/>
+  <text x="40" y="46" class="title">交互图 ③：Agent ↔ 本地数据与软件（Layer 4 接口 + Layer 5 沙盒与子进程管道）</text>
+  <text x="40" y="72" class="subtitle">大模型不能直接碰硬盘——必须借道 Agent 的 4 类本地通道（文件、Shell、Skill SOP、Stdio MCP 进程）</text>
+
+  <!-- Left: Pi L4/L5 Dispatcher -->
+  <rect x="40" y="106" width="330" height="295" rx="14" class="card-dark"/>
+  <text x="64" y="140" class="h2-light">Pi 本地调度器（L4 + L5）</text>
+  <text x="64" y="168" class="body-light">收到模型的 JSON 工具调用后，</text>
+  <text x="64" y="190" class="body-light">先过 L5 安全检查，再按类型分发：</text>
+  <rect x="62" y="210" width="286" height="50" rx="8" fill="#1e293b" stroke="#ef4444"/>
+  <text x="76" y="232" class="mono-gold">Gate 1: 工作区路径白名单</text>
+  <text x="76" y="250" class="small-light">越界读取 /etc/passwd 直接拦截</text>
+  <rect x="62" y="272" width="286" height="50" rx="8" fill="#1e293b" stroke="#f59e0b"/>
+  <text x="76" y="294" class="mono-gold">Gate 2: 写盘/执行 HITL 审批</text>
+  <text x="76" y="312" class="small-light">L0 只读放行；L2 写/删/执行需确认</text>
+  <rect x="62" y="334" width="286" height="50" rx="8" fill="#1e293b" stroke="#10b981"/>
+  <text x="76" y="356" class="mono-mint">Gate 3: 截断上限 2000行 / 50KB</text>
+  <text x="76" y="374" class="small-light">防止巨型输出一次性炸穿上下文</text>
+
+  <!-- 4 Horizontal Local Channels on Right -->
+  <!-- Channel 1: Filesystem -->
+  <rect x="470" y="106" width="850" height="64" rx="10" class="card" stroke="#059669" stroke-width="1.6"/>
+  <rect x="470" y="106" width="160" height="64" rx="10" fill="#059669"/>
+  <text x="550" y="135" text-anchor="middle" class="h3-light">本地文件系统</text>
+  <text x="550" y="155" text-anchor="middle" class="small-light" style="fill:#d1fae5">read / write / edit</text>
+  <text x="648" y="133" class="h3">格式：CSV / JSON / 代码 / Markdown / 图片产物</text>
+  <text x="648" y="155" class="mono">fs.readFileSync() / file-mutation-queue 串行锁防止并发写乱</text>
+
+  <!-- Channel 2: Bash / Local Software -->
+  <rect x="470" y="182" width="850" height="64" rx="10" class="card" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="470" y="182" width="160" height="64" rx="10" fill="#2563eb"/>
+  <text x="550" y="211" text-anchor="middle" class="h3-light">本地软件 CLI</text>
+  <text x="550" y="231" text-anchor="middle" class="small-light" style="fill:#dbeafe">bash / Python / R / Git</text>
+  <text x="648" y="209" class="h3">格式：POSIX stdin / stdout / stderr + exitCode</text>
+  <text x="648" y="231" class="mono">spawn(..., &#123; detached: true &#125;) → 超时 kill(-pid) 清理整棵进程树</text>
+
+  <!-- Channel 3: Skill MD -->
+  <rect x="470" y="258" width="850" height="64" rx="10" class="card" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="470" y="258" width="160" height="64" rx="10" fill="#d97706"/>
+  <text x="550" y="287" text-anchor="middle" class="h3-light">本地技能手册</text>
+  <text x="550" y="307" text-anchor="middle" class="small-light" style="fill:#fef3c7">SKILL.md (懒加载)</text>
+  <text x="648" y="285" class="h3">格式：YAML Frontmatter（开机索引）+ Markdown（命中后 read）</text>
+  <text x="648" y="307" class="mono">~/.agents/skills/&lt;skill-name&gt;/SKILL.md（零代码侵入扩展专家 SOP）</text>
+
+  <!-- Channel 4: Stdio MCP -->
+  <rect x="470" y="334" width="850" height="67" rx="10" class="card" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="470" y="334" width="160" height="67" rx="10" fill="#7c3aed"/>
+  <text x="550" y="364" text-anchor="middle" class="h3-light">本地 Stdio MCP</text>
+  <text x="550" y="384" text-anchor="middle" class="small-light" style="fill:#ede9fe">如 顶刊美图社 / DB</text>
+  <text x="648" y="362" class="h3">格式：mcp.json 启动声明 + 按行 JSON-RPC 2.0 管道报文</text>
+  <text x="648" y="384" class="mono">initialize → tools/list → tools/call (命名空间 mcp__server__tool)</text>
+
+  <!-- Arrows -->
+  <path d="M 372 185 L 466 138" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-emerald)"/>
+  <path d="M 372 228 L 466 214" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <path d="M 372 276 L 466 290" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <path d="M 372 324 L 466 368" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+</svg>

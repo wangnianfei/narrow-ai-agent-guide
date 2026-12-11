@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="440" viewBox="0 0 1360 440">
+  
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-soft { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .h2-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #f8fafc; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1e293b; }
+      .h3-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #f8fafc; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #334155; }
+      .body-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #cbd5e1; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #475569; }
+      .small-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #94a3b8; }
+      .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .mono-light { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #e2e8f0; }
+      .mono-sky { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #38bdf8; }
+      .mono-mint { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #34d399; }
+      .mono-gold { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #fbbf24; }
+      .mono-pink { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #f472b6; }
+      .badge-text { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1360" height="440" class="bg"/>
+  <text x="40" y="46" class="title">交互图 ④：Agent ↔ 外部互联网数据（远程 MCP / Web Search / REST API）</text>
+  <text x="40" y="72" class="subtitle">大模型训练数据有知识截止日，靠 Layer 4 标准接口 + Layer 5 联网出口，实时获取天气、论文、网页与 SaaS 数据</text>
+
+  <!-- Step 1: Model Intent -->
+  <rect x="40" y="114" width="270" height="282" rx="14" class="card" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="40" y="114" width="270" height="38" rx="14" fill="#7c3aed"/>
+  <rect x="40" y="140" width="270" height="12" fill="#7c3aed"/>
+  <text x="58" y="139" class="h3-light">1. 模型发出联网意图</text>
+  <text x="58" y="176" class="body">模型发现问题需要实时信息</text>
+  <text x="58" y="196" class="body">（如“上海明天天气”）：</text>
+  <rect x="54" y="212" width="242" height="106" rx="8" fill="#0f172a"/>
+  <text x="66" y="234" class="mono-gold">&#123; "name":</text>
+  <text x="66" y="254" class="mono-sky">   "mcp__weather__forecast",</text>
+  <text x="66" y="274" class="mono-light">  "arguments": &#123;</text>
+  <text x="66" y="294" class="mono-mint">    "city": "Shanghai" &#125; &#125;</text>
+  <text x="58" y="346" class="small">模型不会发 HTTP 请求，</text>
+  <text x="58" y="366" class="small">只负责填对 JSON 参数！</text>
+
+  <!-- Step 2: L4 + L5 Network Gate -->
+  <rect x="372" y="114" width="320" height="282" rx="14" class="card-dark"/>
+  <text x="394" y="148" class="h2-light">2. L4 协议封装 + L5 联网闸门</text>
+  <rect x="392" y="168" width="280" height="84" rx="8" fill="#1e293b" stroke="#06b6d4"/>
+  <text x="406" y="191" class="mono-sky">Streamable HTTP MCP / REST</text>
+  <text x="406" y="212" class="mono-light">POST /mcp  Accept: application/json</text>
+  <text x="406" y="233" class="mono-light">GET  /v1/forecast?lat=31.23...</text>
+  <rect x="392" y="266" width="280" height="110" rx="8" fill="#1e293b" stroke="#ef4444"/>
+  <text x="406" y="289" class="mono-gold">L5 联网安全策略（关键！）</text>
+  <text x="406" y="311" class="body-light">• 默认沙盒断网；放行需域名白名单或审批</text>
+  <text x="406" y="332" class="body-light">• 注入 API Key（绝不暴露给大模型上下文）</text>
+  <text x="406" y="353" class="body-light">• 警惕网页内容里的间接提示词注入</text>
+
+  <!-- Step 3: External Internet Services -->
+  <rect x="754" y="114" width="250" height="282" rx="14" class="card" stroke="#0891b2" stroke-width="2"/>
+  <rect x="754" y="114" width="250" height="38" rx="14" fill="#0891b2"/>
+  <rect x="754" y="140" width="250" height="12" fill="#0891b2"/>
+  <text x="772" y="139" class="h3-light">3. 外部互联网数据源</text>
+  <rect x="770" y="168" width="218" height="60" rx="8" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="782" y="192" class="h3" style="fill:#0e7490">公共 REST API</text>
+  <text x="782" y="212" class="small">天气 / 财经 / 论文 / 地图 JSON</text>
+  <rect x="770" y="240" width="218" height="60" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="782" y="264" class="h3" style="fill:#1d4ed8">搜索引擎 &amp; 网页抓取</text>
+  <text x="782" y="284" class="small">HTML 剥离标签 → 干净 Markdown</text>
+  <rect x="770" y="312" width="218" height="66" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="782" y="336" class="h3" style="fill:#6d28d9">云端 / 局域网 MCP</text>
+  <text x="782" y="356" class="small">PlotCase / GitHub / Notion / 飞书</text>
+
+  <!-- Step 4: Clean & Return Observation -->
+  <rect x="1064" y="114" width="256" height="282" rx="14" class="card" stroke="#059669" stroke-width="2"/>
+  <rect x="1064" y="114" width="256" height="38" rx="14" fill="#059669"/>
+  <rect x="1064" y="140" width="256" height="12" fill="#059669"/>
+  <text x="1082" y="139" class="h3-light">4. 清洗截断回填上下文</text>
+  <rect x="1078" y="168" width="228" height="128" rx="8" fill="#0f172a"/>
+  <text x="1090" y="190" class="mono-mint">&#123; "city": "Shanghai",</text>
+  <text x="1090" y="210" class="mono-light">  "temp_max_c": 21.5,</text>
+  <text x="1090" y="230" class="mono-light">  "rain_prob": 10,</text>
+  <text x="1090" y="250" class="mono-light">  "wind_kmh": 14,</text>
+  <text x="1090" y="270" class="mono-sky">  "condition": "多云转晴" &#125;</text>
+  <text x="1078" y="324" class="body">包装成 <tspan class="mono">tool_result</tspan> 塞回</text>
+  <text x="1078" y="346" class="body">messages[]，下一轮模型把</text>
+  <text x="1078" y="368" class="body">冷冰冰的 JSON 翻译成人话。</text>
+
+  <!-- Arrows -->
+  <path d="M 312 255 L 368 255" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+  <path d="M 694 235 L 750 235" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 750 280 L 694 280" stroke="#0891b2" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arr-cyan)"/>
+  <path d="M 1006 255 L 1060 255" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-emerald)"/>
+</svg>

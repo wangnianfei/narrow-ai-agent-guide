@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820">
+  
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-soft { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .h2-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #f8fafc; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1e293b; }
+      .h3-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #f8fafc; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #334155; }
+      .body-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #cbd5e1; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #475569; }
+      .small-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #94a3b8; }
+      .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .mono-light { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #e2e8f0; }
+      .mono-sky { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #38bdf8; }
+      .mono-mint { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #34d399; }
+      .mono-gold { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #fbbf24; }
+      .mono-pink { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #f472b6; }
+      .badge-text { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="820" class="bg"/>
+  <text x="48" y="52" class="title">层级接驳与数据流总图：每一层接在哪一层？四向交互发生在哪一层？</text>
+  <text x="48" y="80" class="subtitle">打通全局与局部：从上到下看一次任务如何穿过五层架构，每一层“吞进什么格式、吐出什么格式”一目了然</text>
+
+  <!-- Column headers -->
+  <rect x="48" y="104" width="230" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="163" y="127" text-anchor="middle" class="h3">外部世界接入点</text>
+
+  <rect x="310" y="104" width="590" height="36" rx="8" fill="#0f172a"/>
+  <text x="605" y="127" text-anchor="middle" class="h3-light">狭义智能体五层主干（首尾严丝合缝）</text>
+
+  <rect x="932" y="104" width="460" height="36" rx="8" fill="#e2e8f0"/>
+  <text x="1162" y="127" text-anchor="middle" class="h3">本层输入 / 输出数据契约（Wire &amp; File Format）</text>
+
+  <!-- LAYER 1 ROW -->
+  <rect x="48" y="160" width="230" height="106" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="163" y="196" text-anchor="middle" class="h3" style="fill:#1d4ed8">① 人类用户</text>
+  <text x="163" y="220" text-anchor="middle" class="small">发指令 / 中途 Steering</text>
+  <text x="163" y="242" text-anchor="middle" class="small">看流式回答 / 点审批</text>
+
+  <rect x="310" y="160" width="590" height="106" rx="12" class="card" stroke="#2563eb" stroke-width="2"/>
+  <rect x="310" y="160" width="128" height="106" rx="12" fill="#2563eb"/>
+  <text x="374" y="206" text-anchor="middle" class="h2-light">Layer 1</text>
+  <text x="374" y="232" text-anchor="middle" class="small-light" style="fill:#dbeafe">交互层</text>
+  <text x="456" y="190" class="h3">承接关系：外接人类，下接 Layer 2 事件总线</text>
+  <text x="456" y="214" class="body">• 把键盘输入封装成 user prompt / steering 队列递给 L2</text>
+  <text x="456" y="238" class="body">• 监听 L2 发射的事件流，实时渲染 Markdown 与 Diff</text>
+
+  <rect x="932" y="160" width="460" height="106" rx="12" class="card-dark"/>
+  <text x="952" y="188" class="mono-sky">IN : 自然语言文本 / @文件路径 / Y/N 审批键</text>
+  <text x="952" y="214" class="mono-mint">OUT: AgentEvent 流 → ANSI 终端 / GUI 卡片</text>
+  <text x="952" y="240" class="mono-light">FILE: sessions/*.jsonl（每轮实时追加落盘）</text>
+
+  <!-- LAYER 2 ROW -->
+  <rect x="48" y="286" width="230" height="106" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="163" y="320" text-anchor="middle" class="h3" style="fill:#6d28d9">② 大语言模型</text>
+  <text x="163" y="344" text-anchor="middle" class="small">HTTPS POST + SSE 流</text>
+  <text x="163" y="366" text-anchor="middle" class="small">唯一“思考”来源</text>
+
+  <rect x="310" y="286" width="590" height="106" rx="12" class="card" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="310" y="286" width="128" height="106" rx="12" fill="#7c3aed"/>
+  <text x="374" y="332" text-anchor="middle" class="h2-light">Layer 2</text>
+  <text x="374" y="358" text-anchor="middle" class="small-light" style="fill:#ede9fe">编排循环层</text>
+  <text x="456" y="316" class="h3">承接关系：核心发动机！调 L3 组包 → 问 LLM → 派 L4 执行</text>
+  <text x="456" y="340" class="body">• 双层 while 循环根据 stop_reason 决定继续还是交付</text>
+  <text x="456" y="364" class="body">• 管理任务 Todo 规划与子智能体（Subagent）分治递归</text>
+
+  <rect x="932" y="286" width="460" height="106" rx="12" class="card-dark"/>
+  <text x="952" y="314" class="mono-sky">IN : 用户任务 + L3 上下文 + L5 回传的 Observation</text>
+  <text x="952" y="340" class="mono-pink">OUT: stop_reason="tool_use" → 派发 toolCalls[]</text>
+  <text x="952" y="366" class="mono-mint">     stop_reason="end_turn" → 完结回推给 L1</text>
+
+  <!-- LAYER 3 ROW -->
+  <rect x="48" y="412" width="230" height="106" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <text x="163" y="446" text-anchor="middle" class="h3" style="fill:#0e7490">本机记忆存储</text>
+  <text x="163" y="470" text-anchor="middle" class="small">AGENTS.md / SOUL.md</text>
+  <text x="163" y="492" text-anchor="middle" class="small">JSONL / SQLite 记忆库</text>
+
+  <rect x="310" y="412" width="590" height="106" rx="12" class="card" stroke="#0891b2" stroke-width="2"/>
+  <rect x="310" y="412" width="128" height="106" rx="12" fill="#0891b2"/>
+  <text x="374" y="458" text-anchor="middle" class="h2-light">Layer 3</text>
+  <text x="374" y="484" text-anchor="middle" class="small-light" style="fill:#cffafe">上下文与记忆</text>
+  <text x="456" y="442" class="h3">承接关系：为 L2 每轮推理做“餐前配菜与瘦身”</text>
+  <text x="456" y="466" class="body">• 按静态→动态 XML 分槽拼装，锁死 KV Cache 命中率</text>
+  <text x="456" y="490" class="body">• 只塞 Skill 索引卡片；逼近窗口上限时自动压缩并留文件账本</text>
+
+  <rect x="932" y="412" width="460" height="106" rx="12" class="card-dark"/>
+  <text x="952" y="440" class="mono-sky">IN : 系统规则 + Skill Frontmatter + 历史消息数组</text>
+  <text x="952" y="466" class="mono-mint">OUT: 精简可控的 context&#123;system, tools, messages&#125;</text>
+  <text x="952" y="492" class="mono-gold">RULE: reserveTokens=16K / keepRecent=20K</text>
+
+  <!-- LAYER 4 ROW -->
+  <rect x="48" y="538" width="230" height="106" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="163" y="572" text-anchor="middle" class="h3" style="fill:#047857">③/④ 协议生态</text>
+  <text x="163" y="596" text-anchor="middle" class="small">mcp.json / SKILL.md</text>
+  <text x="163" y="618" text-anchor="middle" class="small">本地 &amp; 云端 MCP Server</text>
+
+  <rect x="310" y="538" width="590" height="106" rx="12" class="card" stroke="#059669" stroke-width="2"/>
+  <rect x="310" y="538" width="128" height="106" rx="12" fill="#059669"/>
+  <text x="374" y="584" text-anchor="middle" class="h2-light">Layer 4</text>
+  <text x="374" y="610" text-anchor="middle" class="small-light" style="fill:#d1fae5">标准接口层</text>
+  <text x="456" y="568" class="h3">承接关系：上译 L2/LLM 意图，下路由至 L5 或外部 MCP</text>
+  <text x="456" y="592" class="body">• 把内置工具与 MCP 工具统一成 JSON Schema 喂给模型</text>
+  <text x="456" y="616" class="body">• 按名称前缀路由：内置走 L5，mcp__* 走 JSON-RPC 2.0</text>
+
+  <rect x="932" y="538" width="460" height="106" rx="12" class="card-dark"/>
+  <text x="952" y="566" class="mono-sky">IN : LLM tool_use&#123;id, name, arguments&#125;</text>
+  <text x="952" y="592" class="mono-mint">OUT: JSON-RPC 2.0 (Stdio/HTTP) 或 L5 函数调用</text>
+  <text x="952" y="618" class="mono-light">BACK: 标准化 tool_result&#123;tool_use_id, content&#125;</text>
+
+  <!-- LAYER 5 ROW -->
+  <rect x="48" y="664" width="230" height="106" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="163" y="696" text-anchor="middle" class="h3" style="fill:#b91c1c">③ 本地 OS &amp; ④ 联网</text>
+  <text x="163" y="720" text-anchor="middle" class="small">硬盘 / Python / R / Bash</text>
+  <text x="163" y="742" text-anchor="middle" class="small">外部互联网 REST API</text>
+
+  <rect x="310" y="664" width="590" height="106" rx="12" class="card" stroke="#dc2626" stroke-width="2"/>
+  <rect x="310" y="664" width="128" height="106" rx="12" fill="#dc2626"/>
+  <text x="374" y="710" text-anchor="middle" class="h2-light">Layer 5</text>
+  <text x="374" y="736" text-anchor="middle" class="small-light" style="fill:#fee2e2">执行与安全层</text>
+  <text x="456" y="694" class="h3">承接关系：物理落地最后一公里，所有副作用必过此门</text>
+  <text x="456" y="718" class="body">• 目录信任闸门 → 人工审批 → OS 沙盒/WASM → 进程树管控</text>
+  <text x="456" y="742" class="body">• 把真实 stdout/报错/API JSON 截断至 50KB 内回传 L2！</text>
+
+  <rect x="932" y="664" width="460" height="106" rx="12" class="card-dark"/>
+  <text x="952" y="692" class="mono-gold">CHECK: Path 白名单 + HITL 审批 + Seatbelt 沙盒</text>
+  <text x="952" y="718" class="mono-light">EXEC : 子进程执行 / 文件读写 / 受控 HTTPS 请求</text>
+  <text x="952" y="744" class="mono-mint">RET  : 截断后的 Observation 文本 + 真实落盘产物</text>
+
+  <!-- Horizontal arrows left <-> middle -->
+  <path d="M 280 213 L 306 213" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+  <path d="M 280 339 L 306 339" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-violet)" marker-start="url(#arr-violet)"/>
+  <path d="M 280 465 L 306 465" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arr-cyan)" marker-start="url(#arr-cyan)"/>
+  <path d="M 280 591 L 306 591" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-emerald)" marker-start="url(#arr-emerald)"/>
+  <path d="M 280 717 L 306 717" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-red)" marker-start="url(#arr-red)"/>
+
+  <!-- Vertical inter-layer arrows inside middle -->
+  <path d="M 605 266 L 605 284" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <path d="M 605 392 L 605 410" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <path d="M 605 518 L 605 536" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <path d="M 605 644 L 605 662" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+
+  <!-- Feedback Loop Arrow on Right Border of Middle Column (L5 -> L2 Observation) -->
+  <path d="M 902 717 L 918 717 L 918 339 L 904 339" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="6,4" fill="none" marker-end="url(#arr-red)"/>
+  <text x="605" y="800" text-anchor="middle" class="h3" style="fill:#dc2626">↑ 红色虚线即 ReAct 闭环：Layer 5 执行后的真实输出（Observation）自动回流 Layer 2，驱动大模型开启下一轮思考 ↑</text>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+  
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .card-soft { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1.2; }
+      .card-dark { fill: #0f172a; stroke: #1e293b; stroke-width: 1.5; }
+      .title { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14px; fill: #475569; }
+      .h2 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .h2-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 17px; font-weight: 700; fill: #f8fafc; }
+      .h3 { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #1e293b; }
+      .h3-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 14.5px; font-weight: 700; fill: #f8fafc; }
+      .body { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #334155; }
+      .body-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 13px; fill: #cbd5e1; }
+      .small { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #475569; }
+      .small-light { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.8px; fill: #94a3b8; }
+      .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #1e293b; }
+      .mono-light { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 12px; fill: #e2e8f0; }
+      .mono-sky { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #38bdf8; }
+      .mono-mint { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #34d399; }
+      .mono-gold { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #fbbf24; }
+      .mono-pink { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; font-size: 11.8px; fill: #f472b6; }
+      .badge-text { font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="860" class="bg"/>
+  <text x="48" y="54" class="title">总体交互全景图：Pi 如何与用户、大模型、本地软件与互联网双向通信</text>
+  <text x="48" y="82" class="subtitle">先见森林：每一条连线都不是“玄学对话”，而是严格定义协议与文件格式（JSON / JSONL / YAML / MD / SSE / POSIX Pipe）的数据管道</text>
+
+  <!-- Central Pi Hub -->
+  <rect x="495" y="205" width="450" height="475" rx="18" class="card-dark"/>
+  <rect x="495" y="205" width="450" height="48" rx="18" fill="#1e293b"/>
+  <rect x="495" y="238" width="450" height="15" fill="#1e293b"/>
+  <text x="720" y="236" text-anchor="middle" class="h2-light">Pi Agent 本地核心枢纽（Agent Harness）</text>
+
+  <!-- 5 Mini Layers inside Center -->
+  <rect x="520" y="272" width="400" height="62" rx="10" fill="#1d4ed8" fill-opacity="0.22" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="536" y="296" class="h3-light">L1 交互层  @earendil-works/pi-tui</text>
+  <text x="536" y="318" class="mono-sky">ANSI 终端渲染 / Markdown / 中途 Steering / 审批弹窗</text>
+
+  <rect x="520" y="346" width="400" height="62" rx="10" fill="#6d28d9" fill-opacity="0.22" stroke="#8b5cf6" stroke-width="1.4"/>
+  <text x="536" y="370" class="h3-light">L2 编排循环层  pi-agent-core/agent-loop.js</text>
+  <text x="536" y="392" class="mono-pink">双层 while ReAct / stopReason 分支 / 并行 Promise.all</text>
+
+  <rect x="520" y="420" width="400" height="62" rx="10" fill="#0e7490" fill-opacity="0.22" stroke="#06b6d4" stroke-width="1.4"/>
+  <text x="536" y="444" class="h3-light">L3 上下文与记忆层  system-prompt / compaction</text>
+  <text x="536" y="466" class="mono-sky">XML 分槽 / KV Cache 断点 / 懒加载 / sessions/*.jsonl</text>
+
+  <rect x="520" y="494" width="400" height="62" rx="10" fill="#047857" fill-opacity="0.22" stroke="#10b981" stroke-width="1.4"/>
+  <text x="536" y="518" class="h3-light">L4 标准接口层  pi-ai / pi-mcp / skills.js</text>
+  <text x="536" y="540" class="mono-mint">Tool Calling JSON / MCP JSON-RPC 2.0 / SKILL.md</text>
+
+  <rect x="520" y="568" width="400" height="62" rx="10" fill="#b91c1c" fill-opacity="0.22" stroke="#ef4444" stroke-width="1.4"/>
+  <text x="536" y="592" class="h3-light">L5 执行与安全层  bash.js / project-trust / sandbox</text>
+  <text x="536" y="614" class="mono-gold">独立进程组 / 50KB 截断 / 路径与联网审批 / WASM 沙箱</text>
+
+  <text x="720" y="660" text-anchor="middle" class="small-light">没有右侧大模型时，这个黑盒只能原地待命；有了大模型，它把五层打通成闭环</text>
+
+  <!-- Node 1: Top-Left HUMAN -->
+  <rect x="44" y="130" width="356" height="255" rx="16" class="card" stroke="#2563eb" stroke-width="2"/>
+  <rect x="44" y="130" width="356" height="42" rx="16" fill="#2563eb"/>
+  <rect x="44" y="158" width="356" height="14" fill="#2563eb"/>
+  <text x="64" y="157" class="h3-light">① 人类用户（Human Operator）</text>
+  <text x="64" y="198" class="h3">交互行为（接在 Layer 1）</text>
+  <text x="64" y="220" class="body">• 输入任务指令、@文件、粘贴报错</text>
+  <text x="64" y="240" class="body">• 中途打字纠偏（Steering）或按 Ctrl+C</text>
+  <text x="64" y="260" class="body">• 点击“允许/拒绝”审批高危写盘或联网</text>
+  <rect x="60" y="278" width="324" height="90" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="72" y="298" class="h3" style="fill:#1d4ed8">底层真实数据与文件格式</text>
+  <text x="72" y="319" class="mono">• 屏幕流: ANSI Escape + Markdown 渲染</text>
+  <text x="72" y="338" class="mono">• 事件流: agent_start / message_update</text>
+  <text x="72" y="357" class="mono">• 落盘文件: ~/.pi/.../sessions/*.jsonl</text>
+
+  <!-- Node 2: Top-Right LLM -->
+  <rect x="1040" y="130" width="356" height="255" rx="16" class="card" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="1040" y="130" width="356" height="42" rx="16" fill="#7c3aed"/>
+  <rect x="1040" y="158" width="356" height="14" fill="#7c3aed"/>
+  <text x="1060" y="157" class="h3-light">② 大语言模型（Cloud / Local LLM）</text>
+  <text x="1060" y="198" class="h3">交互行为（L2 驱动 · L3 拼装 · L4 翻译）</text>
+  <text x="1060" y="220" class="body">• 彻底无状态：每轮都发完整上下文数组</text>
+  <text x="1060" y="240" class="body">• 只做一件事：根据历史预测下一个 Token</text>
+  <text x="1060" y="260" class="body">• 返回自然语言思考 + 结构化 tool_use 意图</text>
+  <rect x="1056" y="278" width="324" height="90" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="1068" y="298" class="h3" style="fill:#6d28d9">底层真实数据与协议格式</text>
+  <text x="1068" y="319" class="mono">• 请求: HTTPS POST JSON (system+tools)</text>
+  <text x="1068" y="338" class="mono">• 响应: text/event-stream (SSE 增量流)</text>
+  <text x="1068" y="357" class="mono">• 关键字段: stop_reason / tool_use_id</text>
+
+  <!-- Node 3: Bottom-Left LOCAL -->
+  <rect x="44" y="455" width="356" height="275" rx="16" class="card" stroke="#059669" stroke-width="2"/>
+  <rect x="44" y="455" width="356" height="42" rx="16" fill="#059669"/>
+  <rect x="44" y="483" width="356" height="14" fill="#059669"/>
+  <text x="64" y="482" class="h3-light">③ 本地电脑数据与软件（Local OS）</text>
+  <text x="64" y="523" class="h3">交互行为（L4 接口发现 · L5 沙盒执行）</text>
+  <text x="64" y="545" class="body">• 读写代码/CSV/Markdown/PDF/图片文件</text>
+  <text x="64" y="565" class="body">• 调用 Python / R / Git / Shell 命令行软件</text>
+  <text x="64" y="585" class="body">• 拉起本机 Stdio MCP 桌面软件（如绘图库）</text>
+  <rect x="60" y="603" width="324" height="110" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="72" y="623" class="h3" style="fill:#047857">底层真实数据与文件格式</text>
+  <text x="72" y="644" class="mono">• 技能规范: SKILL.md (YAML 头 + MD 正文)</text>
+  <text x="72" y="663" class="mono">• 外部清单: ~/.pi/agent/mcp.json (JSON)</text>
+  <text x="72" y="682" class="mono">• 进程通信: stdin/stdout JSON-RPC 2.0</text>
+  <text x="72" y="701" class="mono">• 本地产物: .py / .csv / .svg / .png</text>
+
+  <!-- Node 4: Bottom-Right INTERNET -->
+  <rect x="1040" y="455" width="356" height="275" rx="16" class="card" stroke="#0891b2" stroke-width="2"/>
+  <rect x="1040" y="455" width="356" height="42" rx="16" fill="#0891b2"/>
+  <rect x="1040" y="483" width="356" height="14" fill="#0891b2"/>
+  <text x="1060" y="482" class="h3-light">④ 外部互联网与云服务（Internet）</text>
+  <text x="1060" y="523" class="h3">交互行为（L4 MCP/API · L5 网络管控）</text>
+  <text x="1060" y="545" class="body">• 实时网页检索、抓取文档、查天气/股价</text>
+  <text x="1060" y="565" class="body">• 调 GitHub / Notion / 飞书 / 科研库 API</text>
+  <text x="1060" y="585" class="body">• 经网络沙盒放行，返回结果先清洗再截断</text>
+  <rect x="1056" y="603" width="324" height="110" rx="8" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="1068" y="623" class="h3" style="fill:#0e7490">底层真实数据与协议格式</text>
+  <text x="1068" y="644" class="mono">• 远程 MCP: Streamable HTTP JSON-RPC</text>
+  <text x="1068" y="663" class="mono">• 外部接口: REST HTTPS GET/POST JSON</text>
+  <text x="1068" y="682" class="mono">• 网页内容: HTML -&gt; Markdown 清洗摘要</text>
+  <text x="1068" y="701" class="mono">• 防爆窗: 超 50KB 截断落盘保护上下文</text>
+
+  <!-- Connecting Arrows with Format Pills -->
+  <!-- Human <-> L1 -->
+  <path d="M 400 265 L 490 295" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arr-blue)" marker-start="url(#arr-blue)"/>
+  <rect x="406" y="236" width="84" height="24" rx="12" fill="#2563eb"/>
+  <text x="448" y="252" text-anchor="middle" class="badge-text">MD / JSONL</text>
+
+  <!-- LLM <-> L2/L3/L4 -->
+  <path d="M 948 375 L 1036 275" stroke="#7c3aed" stroke-width="3" fill="none" marker-end="url(#arr-violet)" marker-start="url(#arr-violet)"/>
+  <rect x="949" y="286" width="90" height="24" rx="12" fill="#7c3aed"/>
+  <text x="994" y="302" text-anchor="middle" class="badge-text">JSON + SSE</text>
+
+  <!-- Local <-> L4/L5 -->
+  <path d="M 400 580 L 490 560" stroke="#059669" stroke-width="3" fill="none" marker-end="url(#arr-emerald)" marker-start="url(#arr-emerald)"/>
+  <rect x="402" y="582" width="92" height="24" rx="12" fill="#059669"/>
+  <text x="448" y="598" text-anchor="middle" class="badge-text">YAML / Pipe</text>
+
+  <!-- Internet <-> L4/L5 -->
+  <path d="M 948 560 L 1036 585" stroke="#0891b2" stroke-width="3" fill="none" marker-end="url(#arr-cyan)" marker-start="url(#arr-cyan)"/>
+  <rect x="946" y="584" width="94" height="24" rx="12" fill="#0891b2"/>
+  <text x="993" y="600" text-anchor="middle" class="badge-text">HTTP / JSON</text>
+
+  <!-- Bottom Format Legend Strip -->
+  <rect x="44" y="758" width="1352" height="72" rx="12" class="card-soft"/>
+  <text x="68" y="786" class="h3">一句话看懂底层数据分工：</text>
+  <text x="275" y="786" class="body"><tspan font-weight="700" fill="#2563eb">Markdown</tspan> 给人类读、写 SOP；<tspan font-weight="700" fill="#059669">YAML</tspan> 写配置元数据（Skill 卡片头）；<tspan font-weight="700" fill="#7c3aed">JSON</tspan> 做机器强契约（API / Tool Calling / MCP）；</text>
+  <text x="68" y="812" class="body"><tspan font-weight="700" fill="#0891b2">JSONL</tspan> 按行追加存会话树日志；<tspan font-weight="700" fill="#dc2626">SSE / POSIX Pipe</tspan> 负责实时流式传输——没有半点黑魔法，全是最经典的工程数据格式。</text>
+</svg>
