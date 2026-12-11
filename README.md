@@ -1,5 +1,6 @@
 # 狭义的智能体相关知识：从五层架构到本机源码实测
 
+> **🌐 在线精美图文交互版（GitHub Pages）**：https://wangnianfei.github.io/narrow-ai-agent-guide/  
 > 一份面向**具备大语言模型基础的进阶读者与开发者**的深度技术科普与实测项目。  
 > 不空谈玄虚比喻——直接拆解本机真实安装的 **Pi v1.8.0、Codex、OpenClaw、Claude Code、Antigravity** 源码与配置，并附带一套**零外部依赖、可离线一键复现的“五层狭义智能体 + 真实 JSON-RPC 2.0 MCP Server”实验代码**。
 

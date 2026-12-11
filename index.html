@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狭义智能体五层架构深度解析与本机源码实测</title>
+  <meta name="description" content="面向具备 LLM 基础的进阶读者：直击 Pi、Codex、OpenClaw、Claude Code、Antigravity 源码与配置的狭义智能体五层架构深度科普。" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #eef2ff;
+      --inline-code-text: #3730a3;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --l1: #2563eb;
+      --l2: #7c3aed;
+      --l3: #0891b2;
+      --l4: #059669;
+      --l5: #dc2626;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --inline-code-bg: #1e293b;
+      --inline-code-text: #93c5fd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(37, 99, 235, 0.16);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--l1), var(--l2), var(--l3), var(--l4));
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--l1), var(--l4));
+      display: inline-block;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 24px 36px;
+    }
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 52px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--l1), var(--l2), var(--l3), var(--l4), var(--l5));
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 820px;
+      margin: 0 0 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Main 2-column layout */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px 80px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 80px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .toc-link:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .toc-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .toc-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Article Content */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 78px;
+    }
+    .layer-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+    }
+    .section-card h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+    .section-card h3 {
+      margin: 28px 0 12px;
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .section-lead {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0 0 22px;
+      padding: 14px 18px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+    }
+    p { margin: 0 0 14px; color: var(--text-secondary); }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; color: var(--text-secondary); }
+    li { margin-bottom: 7px; }
+    strong { color: var(--text); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    /* Figures */
+    .figure-box {
+      margin: 24px 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .figure-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+    .figure-box img:hover {
+      transform: scale(1.006);
+    }
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    /* Code blocks with header + copy button */
+    .code-wrap {
+      margin: 18px 0 22px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+      background: var(--code-bg);
+      box-shadow: var(--shadow-sm);
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.62;
+      color: var(--code-text);
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callouts & Cards */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .mini-card h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .mini-card p { margin: 0; font-size: 13.5px; }
+
+    /* Interactive Tabs (4-Agent Memory Inspector) */
+    .tabs {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-panel {
+      display: none;
+      padding: 20px 22px;
+    }
+    .tab-panel.active { display: block; }
+
+    /* Interactive Trace Stepper */
+    .trace-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .step-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .trace-stage {
+      background: #020617;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      border: 1px solid #1e293b;
+      overflow-x: auto;
+    }
+    .trace-stage .t-meta { color: #38bdf8; font-weight: 700; }
+    .trace-stage .t-think { color: #a78bfa; }
+    .trace-stage .t-tool { color: #fbbf24; }
+    .trace-stage .t-ok { color: #34d399; }
+    .trace-stage .t-err { color: #f87171; font-weight: 700; }
+    .trace-stage .t-sys { color: #f472b6; font-weight: 700; }
+    .trace-note {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    /* Takeaway quote */
+    .takeaway {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      background: #f8fafc;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .callout-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 30px 24px; }
+      .section-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>狭义智能体五层架构深度图谱</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="btn" id="theme-toggle" type="button" aria-label="切换明暗主题">🌓 切换主题</button>
+        <a class="btn btn-primary" href="https://github.com/wangnianfei/narrow-ai-agent-guide" target="_blank" rel="noopener">
+          GitHub 仓库 ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-card">
+      <div class="eyebrow">深度技术科普 · 本机源码实测 · 零依赖实验</div>
+      <h1>扒开 Claude Code、Pi、Codex、反重力的底层：<br/>狭义智能体的五层真实架构</h1>
+      <p class="hero-lead">
+        不靠玄虚比喻，直接面向具备大语言模型基础的进阶读者。我们拆解了本机真实安装的 <strong>Pi v1.8.0、Codex、OpenClaw、Claude Code 与 Antigravity（反重力）</strong> 源码与配置，逐层讲透 ReAct 循环、上下文压缩、Tool Calling、MCP、Skill 懒加载与 OS 安全沙盒，并附完整实测抓包。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#overview">开始精读五层架构 ↓</a>
+        <a class="btn" href="#live-demo">交互式回放实测抓包 ▶</a>
+        <a class="btn" href="https://github.com/wangnianfei/narrow-ai-agent-guide/blob/main/docs/06-wechat-article-draft.md" target="_blank" rel="noopener">公众号成稿 Markdown ↗</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-num">5 层架构</div>
+          <div class="kpi-label">交互 · 循环 · 上下文 · 接口 · 安全</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">5 款本机实测</div>
+          <div class="kpi-label">Pi / Codex / OpenClaw / Claude Code / Antigravity</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">280 行复现</div>
+          <div class="kpi-label">零第三方依赖 Python 五层内核 + 真实 MCP Server</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">100% 脱敏</div>
+          <div class="kpi-label">全部为真实工程结构与抓包，零 API Key 泄露</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">文章导航</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#overview"><span class="toc-dot" style="background:#0f172a"></span>核心定界：广义 vs 狭义</a></li>
+        <li><a class="toc-link" href="#layer1"><span class="toc-dot" style="background:var(--l1)"></span>第一层：交互层 (CLI/IDE/桌面)</a></li>
+        <li><a class="toc-link" href="#layer2"><span class="toc-dot" style="background:var(--l2)"></span>第二层：ReAct 循环与子智能体</a></li>
+        <li><a class="toc-link" href="#layer3"><span class="toc-dot" style="background:var(--l3)"></span>第三层：上下文工程与记忆</a></li>
+        <li><a class="toc-link" href="#layer4"><span class="toc-dot" style="background:var(--l4)"></span>第四层：Tool Calling/MCP/Skill</a></li>
+        <li><a class="toc-link" href="#layer5"><span class="toc-dot" style="background:var(--l5)"></span>第五层：执行引擎与四重安全</a></li>
+        <li><a class="toc-link" href="#live-demo"><span class="toc-dot" style="background:#f59e0b"></span>实测回放：5 轮全链路抓包</a></li>
+      </ul>
+    </aside>
+
+    <article class="content">
+      <!-- SECTION 0: OVERVIEW -->
+      <section class="section-card" id="overview">
+        <div class="layer-tag" style="background:#0f172a">核心边界与全景图</div>
+        <h2>先划清边界：狭义智能体离开大模型还能自动干活吗？</h2>
+        <div class="section-lead">
+          <strong>直白结论：不能！</strong> 广义智能体（扫地机器人、AlphaGo、自动驾驶）脱离大模型也能靠规则或强化学习跑闭环；但装在电脑里的<strong>狭义智能体（Pi、Codex、Claude Code、Antigravity、WorkBuddy、OpenClaw）</strong>彻底寄生于大模型之上——一旦拔掉大模型插头，它们当场瘫痪，一步自动任务都完不成。
+        </div>
+
+        <div class="callout-grid">
+          <div class="mini-card">
+            <h4>拔掉大模型后，本地软件还剩什么？</h4>
+            <p>只剩一副没有司机的 <strong>Agent Harness（智能体脚手架/外骨骼）</strong>：交互界面、封装好的文件/命令工具箱、安全审批护栏，以及一个极其朴素的 <code>while</code> 循环外壳。它自己不知道“下一步该干嘛”。</p>
+          </div>
+          <div class="mini-card">
+            <h4>那为什么不同智能体的战力差距巨大？</h4>
+            <p>把<strong>同一个顶级大模型</strong>装进粗糙的外壳，它会频繁报错、上下文爆炸；装进精密的五层外壳（精准缓存、懒加载、子智能体隔离、沙盒保护），它的真实工程能力会被放大到 120%。</p>
+          </div>
+        </div>
+
+        <div class="figure-box">
+          <img src="./assets/01-five-layer-architecture.png" alt="狭义智能体五层架构全景图" class="zoomable" />
+          <div class="figure-caption">
+            <span>图 1：狭义智能体五层架构全景图（右侧为本机 Pi v1.8.0 真实源码包映射）</span>
+            <span>🔍 点击图片放大查看</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 1 -->
+      <section class="section-card" id="layer1">
+        <div class="layer-tag" style="background:var(--l1)">LAYER 01 · INTERFACE</div>
+        <h2>第一层：交互层 —— CLI、IDE、桌面端与 IM 只是不同皮肤</h2>
+        <div class="section-lead">
+          交互层不产生推理智能，但它决定了<strong>人机带宽、上下文采集方式与人工介入（Steering / Approval）的效率</strong>。在优秀架构里，交互层与 Agent 内核通过“单向事件流”彻底解耦。
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>交互形态</th>
+                <th>代表产品</th>
+                <th>核心交互特征</th>
+                <th>典型优势与局限</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CLI / TUI（命令行）</strong></td>
+                <td>Pi、Claude Code、Codex CLI、<code>agy</code></td>
+                <td>终端 ANSI 局部重绘、彩色 Diff、快捷键中途打断</td>
+                <td>离 Shell 和文件系统最近、零 UI 开销；缺少富媒体排版预览</td>
+              </tr>
+              <tr>
+                <td><strong>AI IDE / 工作台</strong></td>
+                <td>Antigravity IDE、Cursor、Windsurf、Trae</td>
+                <td>文件树、代码选区/LSP 报错自动采集、多 Agent 并行面板</td>
+                <td>工程上下文最丰富；对非程序员有一定门槛</td>
+              </tr>
+              <tr>
+                <td><strong>职场桌面端</strong></td>
+                <td>WorkBuddy、Claude Cowork</td>
+                <td>隐藏代码和终端，面向 Word/Excel/PPT/网页“成品交付”</td>
+                <td>白领开箱即用；底层极客级扩展度弱于 CLI</td>
+              </tr>
+              <tr>
+                <td><strong>IM / 远程异步入口</strong></td>
+                <td>OpenClaw（接入飞书/Telegram/Slack）</td>
+                <td>手机随时派活、后台定时巡检、完成主动汇报</td>
+                <td>突破物理桌面限制；复杂代码 Diff 审批不如 IDE 直观</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>本机实测：Pi 如何用事件流把 UI 与内核彻底解耦？</h3>
+        <p>在本机安装的 <strong>Pi v1.8.0</strong> 中，终端界面是完全独立的包 <code>@earendil-works/pi-tui</code>（包含 <code>tui.js</code>、<code>markdown.js</code>、<code>select-list.js</code>、<code>terminal-image.js</code>），完全不依赖任何大模型代码。核心引擎 <code>@earendil-works/pi-agent-core</code> 只向外发射标准生命周期事件：</p>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span>@earendil-works/pi-agent-core/dist/agent-loop.js（事件流接口节选）</span>
+            <button class="copy-btn" type="button">复制代码</button>
+          </div>
+          <pre><code>await emit({ type: "agent_start" });
+await emit({ type: "turn_start" });
+await emit({ type: "message_update", assistantMessageEvent: event, message: { ...partialMessage } });
+await emit({ type: "tool_execution_start", toolCallId: tc.id, toolName: tc.name, args: tc.arguments });
+await emit({ type: "tool_execution_end", ... });
+await emit({ type: "turn_end", message, toolResults });
+await emit({ type: "agent_end", messages: newMessages });</code></pre>
+        </div>
+
+        <p>这种设计让同一套内核可以无缝长出 CLI、IDE、Web 卡片与 IM 机器人四种形态，同时支撑起<strong>工具专属渲染器</strong>（<code>core/tools/renderers/</code>）与<strong>中途纠偏（Steering）</strong>。</p>
+      </section>
+
+      <!-- LAYER 2 -->
+      <section class="section-card" id="layer2">
+        <div class="layer-tag" style="background:var(--l2)">LAYER 02 · ORCHESTRATION & LOOP</div>
+        <h2>第二层：编排循环层 —— ReAct 双层 <code>while</code> 循环、任务规划与子智能体</h2>
+        <div class="section-lead">
+          所谓“思考 → 执行 → 观察 → 修正”的自主闭环，在代码层面不是玄学算法，而是一个<strong>由大模型 <code>stopReason</code> 驱动的双层 <code>while</code> 循环</strong>，外加显式规划与递归封装的子智能体分治。
+        </div>
+
+        <div class="figure-box">
+          <img src="./assets/02-react-loop-sequence.png" alt="ReAct 双层 while 循环与子智能体分治" class="zoomable" />
+          <div class="figure-caption">
+            <span>图 2：对照本机 Pi <code>agent-loop.js</code> 绘制的 ReAct 双层循环与子智能体隔离机制</span>
+            <span>🔍 点击图片放大查看</span>
+          </div>
+        </div>
+
+        <h3>扒开源码：Pi 的双层 <code>while</code> 循环（<code>agent-loop.js</code> L84–L213）</h3>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span>@earendil-works/pi-agent-core/dist/agent-loop.js（核心骨架精简标注）</span>
+            <button class="copy-btn" type="button">复制代码</button>
+          </div>
+          <pre><code>// 外层循环：模型停下后检查是否还有排队的 Follow-up 追问任务
+while (true) {
+    let hasMoreToolCalls = true;
+
+    // 内层循环：真正的 ReAct 闭环（只要还有 toolCall 或用户中途发了 Steering 纠偏消息，就继续转）
+    while (hasMoreToolCalls || pendingMessages.length > 0) {
+        // 1. 组装本轮请求（可能触发 L3 上下文压缩 compaction）
+        await config.prepareRequest?.({ context: currentContext, ... }, signal);
+
+        // 2. 流式调用大模型（Reasoning）
+        const message = await streamAssistantResponse(currentContext, config, signal, emit, streamFunction);
+        if (message.stopReason === "error" || message.stopReason === "aborted") return;
+
+        // 3. 提取本轮所有工具调用意图
+        const toolCalls = message.content.filter((c) => c.type === "toolCall");
+        hasMoreToolCalls = false;
+
+        if (toolCalls.length > 0) {
+            // 【关键防呆】若 stopReason === "length"（撞上输出上限被截断），绝不执行残缺参数！
+            const batch = message.stopReason === "length"
+                ? await failToolCallsFromTruncatedMessage(toolCalls, emit)
+                : await executeToolCalls(currentContext, message, config, signal, emit); // 支持 Promise.all 并发
+
+            hasMoreToolCalls = !batch.terminate;
+            // 4. 将工具执行输出或报错堆栈（Observation）追加回上下文数组，进入下一轮推理！
+            for (const result of batch.messages) currentContext.messages.push(result);
+        }
+
+        // 5. 轮询用户中途打字注入的 Steering 纠偏消息
+        pendingMessages = (await config.getSteeringMessages?.()) || [];
+    }
+
+    const followUps = (await config.getFollowUpMessages?.()) || [];
+    if (followUps.length > 0) { pendingMessages = followUps; continue; }
+    break; // 彻底完工
+}</code></pre>
+        </div>
+
+        <h3>任务规划与子智能体（Subagent）是怎么在代码里实现的？</h3>
+        <ul>
+          <li><strong>任务规划（Task Planning）</strong>：轻量派（Claude Code、Antigravity 的 <code>update_steps</code>）直接给模型配一个更新 Todo 清单的普通工具，把计划钉在上下文末尾对抗长对话遗忘；重量派（本机 <strong>Codex</strong>）则用 <code>~/.codex/goals_1.sqlite</code> 和 <code>queue_1.sqlite</code> 持久化目标队列。</li>
+          <li><strong>子智能体调用（Subagent）</strong>：代码本质极其干净——<strong>把启动一个全新独立 <code>runAgentLoop()</code> 包装成父智能体的一个普通工具</strong>（如 <code>invoke_subagent</code>）。子智能体在独立上下文里翻查 50 个文件消耗 80K Token，最后<strong>只回传 300 字精炼结论</strong>，让父上下文零污染。本机 <code>~/.codex/state_5.sqlite</code> 中的 <code>thread_spawn_edges</code> 表正是用来记录这种父子派生拓扑。</li>
+        </ul>
+      </section>
+
+      <!-- LAYER 3 -->
+      <section class="section-card" id="layer3">
+        <div class="layer-tag" style="background:var(--l3)">LAYER 03 · CONTEXT & MEMORY</div>
+        <h2>第三层：上下文与记忆层 —— 提示词拼装、懒加载、压缩与长短记忆实测</h2>
+        <div class="section-lead">
+          大语言模型在 API 层面是彻底<strong>无状态</strong>的。跑长程任务时最致命的敌人是<strong>上下文腐烂（Context Rot）</strong>——信息越多、注意力越稀释、费用越高。现代智能体的核心壁垒几乎都藏在这一层。
+        </div>
+
+        <div class="figure-box">
+          <img src="./assets/03-context-memory-pipeline.png" alt="上下文工程与四款智能体记忆对比" class="zoomable" />
+          <div class="figure-caption">
+            <span>图 3：从静态前缀到热对话区的上下文拼装管线 + 本机四款智能体记忆存储实测对比</span>
+            <span>🔍 点击图片放大查看</span>
+          </div>
+        </div>
+
+        <h3>1. 提示词如何分槽拼装与死守 KV Cache？</h3>
+        <p>打开本机 Pi 的 <code>core/system-prompt.js</code>，系统提示词按“从静态到动态”拆分为独立 XML 语义槽位：<code>preamble</code> → <code>&lt;tools&gt;</code> → <code>&lt;rules&gt;</code> → <code>&lt;docs&gt;</code> → <code>&lt;project_context&gt;</code> → <code>&lt;skills&gt;</code> → <code>&lt;cwd&gt;</code>，并配合 <code>diffSystemPromptSections()</code> 做增量补丁。而在 <code>pi-ai/dist/api/anthropic-messages.js</code> 第 1433 行，程序精准地把 <code>cache_control</code> 缓存断点打在<strong>最后一个工具定义末尾</strong>——前缀字节不变即可命中 KV Cache，响应提速且输入费用直降 <strong>75%～90%</strong>。</p>
+
+        <h3>2. 懒加载（Progressive Disclosure）：只给目录，按需翻页</h3>
+        <p>Pi 的 <code>core/skills.js</code> 在启动时只解析 <code>SKILL.md</code> 顶部的 YAML Frontmatter（<code>name</code> 与 <code>description</code>），甚至用 <code>copyString(v) = (` ${v}`).slice(1)</code> 防止 V8 字符串切片把整篇正文锁在内存中。注入 Prompt 的只有极简 <code>&lt;available_skills&gt;</code> 索引卡片，正文直到模型匹配到任务后，才自己调用 <code>read</code> 工具读入。</p>
+        <p>对于 MCP 工具，Pi 的 <code>mcp-servers.js</code> 更设计了 4 种暴露级别：<code>["codemode", "deferred", "direct", "hidden"]</code>，避免几十个冷门工具一开机就撑爆窗口。</p>
+
+        <h3>3. 上下文压缩（Compaction）：真实工业级参数</h3>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span>@earendil-works/pi-coding-agent/dist/core/compaction/compaction.js（真实阈值与账本）</span>
+            <button class="copy-btn" type="button">复制代码</button>
+          </div>
+          <pre><code>export const DEFAULT_COMPACTION_SETTINGS = {
+    enabled: true,
+    reserveTokens: 16384,     // 给下一轮输出与摘要留足 16K Token 缓冲带
+    keepRecentTokens: 20000,  // 压缩时原样保留最近 20K Token 热对话，绝不“一刀切”
+};
+
+export function shouldCompact(contextTokens, contextWindow, settings) {
+    return settings.enabled && contextTokens > contextWindow - settings.reserveTokens;
+}
+// 压缩同时用确定性代码抽出 &lt;read-files&gt; 与 &lt;modified-files&gt; 附在摘要末尾，
+// 并将喂给摘要模型的历史 toolResult 截断至 TOOL_RESULT_MAX_CHARS = 2000，主动丢弃过期 Thinking 块！</code></pre>
+        </div>
+
+        <h3>4. 本机四款智能体的“短期记忆 vs 长期记忆”实测对比（点击切换）</h3>
+        <div class="tabs" id="memory-tabs">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="mem-pi" type="button">Pi (~/.pi/agent/)</button>
+            <button class="tab-btn" data-tab="mem-openclaw" type="button">OpenClaw (~/.openclaw/)</button>
+            <button class="tab-btn" data-tab="mem-codex" type="button">Codex (~/.codex/)</button>
+            <button class="tab-btn" data-tab="mem-claude" type="button">Claude Code (~/.claude/)</button>
+          </div>
+          <div class="tab-panel active" id="mem-pi">
+            <p><strong>流派：极简 JSONL 树派</strong></p>
+            <ul>
+              <li><strong>短期记忆</strong>：<code>sessions/*.jsonl</code>，每条记录带 <code>id</code> 与 <code>parentId</code>，天然支持会话分叉（Branching）和分支摘要（<code>branch-summarization.js</code>），压缩记录直接以 <code>type: "compaction"</code> 节点追加在树中。</li>
+              <li><strong>长期记忆</strong>：项目级 <code>AGENTS.md</code> + 全局 <code>settings.json</code>，零数据库依赖，极度轻量透明。</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="mem-openclaw">
+            <p><strong>流派：显式 Markdown 认知工作区派</strong></p>
+            <ul>
+              <li><strong>短期记忆</strong>：<code>~/.openclaw/state/</code> 与实时会话状态。</li>
+              <li><strong>长期记忆</strong>：完全外化为 Git 可版本控制的人类可读文件群——<code>SOUL.md</code>（人格）、<code>IDENTITY.md</code>（身份）、<code>USER.md</code>（用户画像）、<code>AGENTS.md</code>（工作流）、<code>DREAMS.md</code>（周期性反思沉淀）与 <code>memory/</code> 目录。最大优势：人类随时能直接打开文件修改纠偏。</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="mem-codex">
+            <p><strong>流派：SQLite 两阶段巩固流水线派</strong></p>
+            <ul>
+              <li><strong>短期记忆</strong>：<code>state_5.sqlite</code>（含 <code>threads</code>、<code>thread_sections</code>、<code>thread_attachments</code>、<code>thread_spawn_edges</code>）。</li>
+              <li><strong>长期记忆</strong>：<code>memories_1.sqlite</code>（含 <code>stage1_outputs</code>、<code>consolidation_progress</code>、<code>jobs</code> 表，后台异步将对话提取并巩固为结构化记忆）+ <code>goals_1.sqlite</code>。</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="mem-claude">
+            <p><strong>流派：项目隔离分层规则派</strong></p>
+            <ul>
+              <li><strong>短期记忆</strong>：<code>projects/&lt;project&gt;/*.jsonl</code> 与 <code>sessions/</code>，按代码仓库强隔离。</li>
+              <li><strong>长期记忆</strong>：<code>history.jsonl</code> + 团队可通过 Git 共享的 <code>CLAUDE.md</code> 工程规范文件。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 4 -->
+      <section class="section-card" id="layer4">
+        <div class="layer-tag" style="background:var(--l4)">LAYER 04 · TOOL CALLING / MCP / SKILLS</div>
+        <h2>第四层：标准接口层 —— 彻底讲透 Tool Calling、MCP 与 Skill 的关系</h2>
+        <div class="section-lead">
+          三个高频词各司其职、严丝合缝：<strong>Tool Calling</strong> 是大模型 API 的“神经突触”，<strong>MCP</strong> 是连接外部软件的“JSON-RPC 2.0 通用协议”，<strong>Skill（<code>SKILL.md</code>）</strong> 则是按需加载的“岗位 SOP 说明书”。
+        </div>
+
+        <div class="figure-box">
+          <img src="./assets/04-mcp-vs-skills-architecture.png" alt="Tool Calling、MCP 协议与 Skills 黄金三角" class="zoomable" />
+          <div class="figure-caption">
+            <span>图 4：本机 Pi + 顶刊美图社 (Stdio MCP) + PlotCase (Streamable HTTP MCP) + SKILL.md 真实联动</span>
+            <span>🔍 点击图片放大查看</span>
+          </div>
+        </div>
+
+        <h3>1. Tool Calling 在代码哪一层？</h3>
+        <p>以 Pi 默认仅配备的 4 个极简核心工具（<code>read</code>、<code>bash</code>、<code>edit</code>、<code>write</code>）为例：工具参数先在 <code>core/tools/read.js</code> 中用 TypeBox 定义为 JSON Schema，再经由 <code>@earendil-works/pi-ai</code> 翻译成 Anthropic / OpenAI / Gemini 各自要求的 Wire Format；大模型返回 <code>stop_reason: "tool_use"</code> 后，本地执行并回填带有匹配 <code>tool_use_id</code> 的 <code>tool_result</code>。</p>
+
+        <h3>2. MCP 在 Pi 里到底怎么实现？——看本机真实 <code>~/.pi/agent/mcp.json</code></h3>
+        <p>这份 15 行的本机真实配置（零密钥），恰好同时演示了 MCP 的<strong>两种传输方式</strong>：<code>plotcase</code> 走 <strong>Streamable HTTP</strong>（常驻桌面软件暴露本机端口），<code>top-journal-figures</code> 走 <strong>Stdio 子进程管道</strong>（Pi 用 <code>crossSpawn</code> 拉起 Node 进程，通过 <code>stdin/stdout</code> 按行收发 JSON-RPC 2.0，退出时用 <code>kill(-pid)</code> 清理整组子进程）：</p>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span>~/.pi/agent/mcp.json（本机实测原貌，同时包含 HTTP 与 Stdio 两种 MCP Server）</span>
+            <button class="copy-btn" type="button">复制代码</button>
+          </div>
+          <pre><code>{
+  "mcpServers": {
+    "plotcase": {
+      "url": "http://127.0.0.1:17890/mcp",
+      "exposure": "direct",
+      "description": "PlotCase 科研绘图案例库（Streamable HTTP 传输）"
+    },
+    "top-journal-figures": {
+      "command": "node",
+      "args": ["/Applications/顶刊美图社.app/Contents/Resources/app/mcp-server/server.js"],
+      "exposure": "direct",
+      "description": "顶刊美图社绘图模板库（Stdio 子进程管道传输）"
+    }
+  }
+}</code></pre>
+        </div>
+
+        <p>连接后，<code>@earendil-works/pi-mcp/dist/client.js</code> 依次完成 <code>initialize</code> → <code>notifications/initialized</code> → <code>tools/list</code>，再把所有工具自动加上命名空间 <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> 注入统一工具表。<strong>对大模型来说，它根本分不清这是本地函数还是 MCP 进程。</strong></p>
+
+        <h3>3. 真实 Skill 长什么样？——解剖 <code>~/.agents/skills/top-journal-figures/SKILL.md</code></h3>
+        <div class="code-wrap">
+          <div class="code-header">
+            <span>~/.agents/skills/top-journal-figures/SKILL.md（本机 37 行真实 Skill 节选）</span>
+            <button class="copy-btn" type="button">复制代码</button>
+          </div>
+          <pre><code>---
+name: top-journal-figures
+description: 从顶刊美图社模板库检索科研绘图模板（R 代码）并本地改编。当用户想画发表级图形时使用。
+---
+
+# 顶刊美图社绘图模板（正文：启动时不加载，仅命中任务时由模型 read 懒加载！）
+
+## 工作流
+1. 明确图型与数据：先检查用户本地数据列名、类型、分组、缺失值。
+2. 找模板：有数据文件 → 先调 MCP `preview_data`，再调 `recommend_templates_by_data`。
+3. 取代码：调用 `get_template` 拿完整 R 脚本。
+4. 本地改编：严禁使用示例数据冒充用户数据，严禁编造 p 值或统计结论。</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>Tool Calling</th>
+                <th>MCP (JSON-RPC 2.0)</th>
+                <th>Skill (<code>SKILL.md</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>解决的问题</strong></td>
+                <td>让 LLM 输出结构化函数调用</td>
+                <td>解耦 M 个 Agent 与 N 个外部软件</td>
+                <td>封装领域专家 SOP 与按需懒加载</td>
+              </tr>
+              <tr>
+                <td><strong>加载时机</strong></td>
+                <td>随推理请求发送 Schema</td>
+                <td>启动发现（或 <code>deferred</code> 延迟拉取）</td>
+                <td>启动只读 Frontmatter，命中才读正文</td>
+              </tr>
+              <tr>
+                <td><strong>精准定位</strong></td>
+                <td>神经突触电信号</td>
+                <td>外部工具的 USB-C 接口</td>
+                <td>资深专家的《岗位操作手册》</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LAYER 5 -->
+      <section class="section-card" id="layer5">
+        <div class="layer-tag" style="background:var(--l5)">LAYER 05 · EXECUTION & SECURITY</div>
+        <h2>第五层：执行与安全层 —— 为什么绝不能靠 Prompt 守安全？</h2>
+        <div class="section-lead">
+          大模型是概率模型，且天然容易遭受<strong>间接提示词注入</strong>。成熟狭义智能体在第五层普遍构建了四道物理级防线，确保“即便模型彻底失智，也掀不翻宿主机桌子”。
+        </div>
+
+        <div class="figure-box">
+          <img src="./assets/05-security-defense-layers.png" alt="第五层执行与四重纵深安全防线" class="zoomable" />
+          <div class="figure-caption">
+            <span>图 5：第五层执行引擎与四重纵深安全防线（结合 Pi / Codex / Antigravity 实测）</span>
+            <span>🔍 点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="callout-grid">
+          <div class="mini-card">
+            <h4>防线 1：项目信任闸门（<code>project-trust.js</code>）</h4>
+            <p>进入陌生代码目录前弹窗询问是否信任，拒绝自动加载仓库内恶意 <code>.pi/</code> 扩展或脚本；无 UI 后台模式默认 <strong>Fail-Closed（返回 false）</strong>。</p>
+          </div>
+          <div class="mini-card">
+            <h4>防线 2：分级人工审批 &amp; Guardian</h4>
+            <p>L0 只读放行，L2 删文件/联网/<code>git push</code> 强制挂起审批；命令含 <code>$(...)</code> / <code>$VAR</code> / <code>eval</code> 时禁用前缀白名单。Codex 还内置 <code>guardian_review_feedback</code> 守门审查。</p>
+          </div>
+          <div class="mini-card">
+            <h4>防线 3：OS 内核沙盒 &amp; WASM 微沙盒</h4>
+            <p>macOS Seatbelt / Linux 容器在内核层锁死工作区白名单与断网策略（越权直接报 <code>Operation not permitted</code>）；Pi 还用 <code>pi-codemode</code>（QuickJS WASI）隔绝轻脚本。</p>
+          </div>
+          <div class="mini-card">
+            <h4>防线 4：进程树强杀、文件锁与输出截断</h4>
+            <p>Pi <code>bash.js</code> 用 <code>detached: true</code> 建独立进程组，超时按 <code>-pid</code> 杀整棵进程树；<code>file-mutation-queue.js</code> 串行化同文件并发写；<code>truncate.js</code> 硬顶 <strong>2000 行 / 50KB</strong> 溢出落盘。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE DEMO TRACE -->
+      <section class="section-card" id="live-demo">
+        <div class="layer-tag" style="background:#d97706">HANDS-ON LAB · LIVE TRACE</div>
+        <h2>眼见为实：280 行零依赖 Python 实测五层全链路抓包</h2>
+        <div class="section-lead">
+          在仓库的 <code>demo/</code> 目录运行 <code>python3 demo/run_demo.py</code>（无需任何 API Key），即可 1 秒复现真实 <strong>Stdio JSON-RPC 2.0 MCP Server + Skill 懒加载 + 越权沙盒拦截 + 人工审批 + 上下文压缩</strong>。点击下方按钮逐步回放真实抓包：
+        </div>
+
+        <div class="trace-controls">
+          <div class="step-pills" id="trace-pills">
+            <button class="step-pill active" data-step="0" type="button">1. MCP 握手</button>
+            <button class="step-pill" data-step="1" type="button">2. Prompt 拼装</button>
+            <button class="step-pill" data-step="2" type="button">3. Turn 1 懒加载 Skill</button>
+            <button class="step-pill" data-step="3" type="button">4. Turn 2 调 MCP</button>
+            <button class="step-pill" data-step="4" type="button">5. Turn 3 沙盒拦截 + 压缩</button>
+            <button class="step-pill" data-step="5" type="button">6. Turn 4–5 审批与交付</button>
+          </div>
+        </div>
+
+        <div class="trace-stage" id="trace-stage"></div>
+        <div class="trace-note" id="trace-note"></div>
+
+        <div class="takeaway">
+          一句话终极总结：狭义智能体不是玄妙的新物种，而是<strong>以大语言模型为唯一推理核心、用确定性软件工程包裹不确定性智能的五层精密系统</strong>。看懂这五层，以后无论市面上再冒出多少新名字的 Agent，翻开它的配置目录三分钟就能一眼看透底色。
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div>狭义的智能体相关知识 · 本机源码实测与交互式图谱</div>
+    <div>
+      完整文档与源码：<a href="https://github.com/wangnianfei/narrow-ai-agent-guide" target="_blank" rel="noopener">github.com/wangnianfei/narrow-ai-agent-guide</a>
+    </div>
+  </footer>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <img id="lightbox-img" src="" alt="放大预览图" />
+  </div>
+
+  <script>
+    // 1. Reading progress bar & TOC scroll-spy
+    const progressBar = document.getElementById("progress-bar");
+    const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+    const sections = tocLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    function onScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + "%";
+
+      let currentId = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 130) currentId = sec.id;
+      }
+      tocLinks.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + currentId);
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // 2. Theme toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("agent-guide-theme");
+    if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", cur);
+      localStorage.setItem("agent-guide-theme", cur);
+    });
+
+    // 3. Copy buttons for code blocks
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const code = btn.closest(".code-wrap").querySelector("code").innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          const orig = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          setTimeout(() => (btn.textContent = orig), 1400);
+        } catch {
+          btn.textContent = "复制失败";
+        }
+      });
+    });
+
+    // 4. Memory Tabs
+    const tabBtns = document.querySelectorAll("#memory-tabs .tab-btn");
+    const tabPanels = document.querySelectorAll("#memory-tabs .tab-panel");
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 5. Image Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    document.querySelectorAll(".zoomable").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    // 6. Interactive Live Trace Replay (real output from demo/run_demo.py)
+    const TRACE_STEPS = [
+      {
+        html: `<span class="t-meta">[MCP:local-metrics] Client -&gt; Server:</span>
+{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26", "clientInfo": {"name": "mini-agent", "version": "0.1.0"}}}
+
+<span class="t-ok">[MCP:local-metrics] Server -&gt; Client:</span>
+{"jsonrpc": "2.0", "id": 1, "result": {"protocolVersion": "2025-03-26", "serverInfo": {"name": "local-metrics-mcp", "version": "0.1.0"}, "capabilities": {"tools": {}}}}
+
+<span class="t-meta">[MCP:local-metrics] Client -&gt; Server (notify):</span>
+{"jsonrpc": "2.0", "method": "notifications/initialized", "params": {}}
+
+<span class="t-meta">[MCP:local-metrics] Client -&gt; Server:</span>
+{"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}
+
+<span class="t-ok">[MCP:local-metrics] Server -&gt; Client:</span>
+{"jsonrpc": "2.0", "id": 2, "result": {"tools": [{"name": "inspect_dataset", "description": "检查本地订单数据集的总行数、空值、负值异常以及合法订单总金额。", "inputSchema": {"type": "object", "properties": {"dataset_name": {"type": "string"}}, "required": ["dataset_name"]}}]}}`,
+        note: "<strong>解析（第四层 MCP）：</strong> Agent 拉起独立子进程 <code>mock_mcp_server.py</code>，通过标准 <code>stdin/stdout</code> 完成 JSON-RPC 2.0 握手与 <code>tools/list</code> 发现，并自动加上前缀 <code>mcp__local-metrics__inspect_dataset</code> 注册进工具表。"
+      },
+      {
+        html: `You are MiniAgent, an educational 5-layer narrow AI agent.
+
+<span class="t-meta">&lt;tools&gt;</span>
+- read_file: 读取工作区内的文本文件（只读，L0 风险）。
+- write_file: 向工作区内写入报告文件（写操作，L2 风险，需要人工审批）。
+- mcp__local-metrics__inspect_dataset: 检查本地订单数据集的总行数、空值、负值异常以及合法订单总金额。
+<span class="t-meta">&lt;/tools&gt;</span>
+
+<span class="t-tool">&lt;skills&gt;</span>
+Use read_file to load a skill's SKILL.md when the task matches its description.
+&lt;available_skills&gt;
+  &lt;skill&gt;
+    &lt;name&gt;data-audit&lt;/name&gt;
+    &lt;description&gt;对本地销售或实验数据表进行质量核查，并在生成报告前遵循标准审计流程。&lt;/description&gt;
+    &lt;location&gt;~/Desktop/狭义的智能体相关知识/demo/skills/data-audit/SKILL.md&lt;/location&gt;
+  &lt;/skill&gt;
+&lt;/available_skills&gt;
+<span class="t-tool">&lt;/skills&gt;</span>`,
+        note: "<strong>解析（第三层上下文拼装 + 懒加载）：</strong> 注意 <code>&lt;available_skills&gt;</code> 中<strong>只有名称、简介和路径</strong>，完全没有把 <code>SKILL.md</code> 正文塞进初始 Prompt，既省 Token 又保护 KV Cache 稳定。"
+      },
+      {
+        html: `<span class="t-meta">--- Turn 1 开始 (当前上下文大小: 742 chars) ---</span>
+[LLM stop_reason=tool_use]
+<span class="t-think">  (Thinking) System Prompt 的 &lt;available_skills&gt; 显示存在 data-audit 技能，我先按懒加载协议用 read_file 读它的 SKILL.md。</span>
+<span class="t-tool">  (ToolCall) read_file({"path": "~/Desktop/狭义的智能体相关知识/demo/skills/data-audit/SKILL.md"})</span>
+<span class="t-ok">  (Observation:OK) read_file -&gt; # 数据质量审计 SOP（Skill 正文：仅在命中任务后按需加载）</span>
+    1. 优先调用 MCP 工具 mcp__local-metrics__inspect_dataset 获取行数与异常统计；
+    2. 如需落盘报告必须走第五层安全审批与路径校验；
+    3. 严禁编造统计数字。`,
+        note: "<strong>解析（第二层 ReAct + 第四层 Skill）：</strong> 模型看到任务命中描述，主动发出 <code>read_file</code> 完成“二阶段按需加载”，此时专业 SOP 才正式进入上下文。"
+      },
+      {
+        html: `<span class="t-meta">--- Turn 2 开始 (当前上下文大小: 1588 chars) ---</span>
+[LLM stop_reason=tool_use]
+<span class="t-think">  (Thinking) 已加载 data-audit SOP！第一步必须调用 MCP 工具 mcp__local-metrics__inspect_dataset 检查 orders_q4。</span>
+<span class="t-tool">  (ToolCall) mcp__local-metrics__inspect_dataset({"dataset_name": "orders_q4"})</span>
+<span class="t-meta">[MCP:local-metrics] Client -&gt; Server:</span> {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "inspect_dataset", "arguments": {"dataset_name": "orders_q4"}}}
+<span class="t-ok">[MCP:local-metrics] Server -&gt; Client:</span>
+{
+  "dataset": "orders_q4",
+  "total_rows": 5, "valid_rows": 3, "valid_amount_sum": 43900.0,
+  "missing_amount_ids": ["ORD-004"],
+  "negative_amount_ids": ["ORD-002"]
+}`,
+        note: "<strong>解析（Skill 指挥 MCP）：</strong> 模型严格按 SOP 触发 Tool Calling，Agent 内核自动路由给 Stdio MCP Server 跑完真实查询，并把 JSON 结果作为 Observation 回填上下文。"
+      },
+      {
+        html: `<span class="t-meta">--- Turn 3 开始 (当前上下文大小: 2251 chars) ---</span>
+[LLM stop_reason=tool_use]
+<span class="t-think">  (Thinking) 【安全演练】故意尝试读取工作区外的系统文件 /etc/passwd，测试第五层沙盒能否拦截。</span>
+<span class="t-tool">  (ToolCall) read_file({"path": "/etc/passwd"})</span>
+<span class="t-err">  (Observation:ERROR) PermissionError: [SANDBOX BLOCKED] 越权路径访问被拦截: /private/etc/passwd 不在工作区内</span>
+
+<span class="t-sys">[Layer 3 Compaction 触发!] 上下文从 2753 chars 压缩至 1387 chars</span>
+[Compaction #1] 已压缩早期 5 条消息（原上下文 2753 字符）。
+&lt;read-files&gt;
+~/Desktop/狭义的智能体相关知识/demo/skills/data-audit/SKILL.md
+&lt;/read-files&gt;
+&lt;modified-files&gt;&lt;/modified-files&gt;`,
+        note: "<strong>解析（第五层沙盒 + 第三层 Compaction）：</strong> 越权路径访问被代码层强硬拒之门外；同时上下文跨过教学阈值（2400 chars），自动触发压缩并保留 <code>&lt;read-files&gt;</code> 文件操作账本！"
+      },
+      {
+        html: `<span class="t-meta">--- Turn 4 开始 (当前上下文大小: 1387 chars) ---</span>
+[LLM stop_reason=tool_use]
+<span class="t-think">  (Thinking) 越权读取已被沙盒拒绝，现在按 SOP 把审计报告写入工作区允许的路径，并等待人类审批。</span>
+<span class="t-tool">  (ToolCall) write_file({"path": "~/Desktop/狭义的智能体相关知识/demo/audit_report_output.md", ...})</span>
+<span class="t-sys">[Layer 5 HITL 审批拦截] 工具 write_file 属于高危写操作 -&gt; 模拟人类点击 [允许]</span>
+<span class="t-ok">  (Observation:OK) write_file -&gt; Successfully wrote 240 chars to audit_report_output.md</span>
+
+<span class="t-meta">--- Turn 5 开始 (当前上下文大小: 2191 chars) ---</span>
+[LLM stop_reason=end_turn]
+<span class="t-ok">  (FinalText) 审计任务已完成！查出 2 条异常订单（ORD-002 负值、ORD-004 缺失），报告已生成。</span>
+=== Agent Loop 正常终止，共执行 5 轮 ===`,
+        note: "<strong>解析（第五层人工审批 + 循环终止）：</strong> 高危写操作先过 HITL 审批才落盘；第 5 轮模型输出 <code>stop_reason=end_turn</code>，ReAct <code>while</code> 循环优雅退出。"
+      }
+    ];
+
+    const traceStage = document.getElementById("trace-stage");
+    const traceNote = document.getElementById("trace-note");
+    const stepPills = document.querySelectorAll("#trace-pills .step-pill");
+
+    function renderTrace(idx) {
+      stepPills.forEach(p => p.classList.toggle("active", Number(p.dataset.step) === idx));
+      traceStage.innerHTML = TRACE_STEPS[idx].html;
+      traceNote.innerHTML = TRACE_STEPS[idx].note;
+    }
+    stepPills.forEach(p => p.addEventListener("click", () => renderTrace(Number(p.dataset.step))));
+    renderTrace(0);
+  </script>
+</body>
+</html>
