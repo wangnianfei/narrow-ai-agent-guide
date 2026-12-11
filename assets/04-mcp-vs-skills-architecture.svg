@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="608" viewBox="0 0 1200 608">
+
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #64748b; }
+    .h2 { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .h3 { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .h3-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+    .body { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+    .small-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #e2e8f0; }
+    .small-muted { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+    .small-gold { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #fde047; }
+    .small-mint { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #6ee7b7; }
+    .small-rose { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #fca5a5; }
+    .mono { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #1e293b; }
+    .mono-sky { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #38bdf8; }
+    .mono-mint { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #6ee7b7; }
+    .mono-gold { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #fde047; }
+    .badge { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect width="1200" height="608" fill="#f8fafc" rx="12"/>
+
+  <text x="40" y="46" class="title">第四层解剖：Tool Calling、MCP 协议与 Skills 黄金三角</text>
+  <text x="40" y="70" class="subtitle">以本机真实运行的 Pi + 顶刊美图社 (Stdio MCP) + PlotCase (HTTP MCP) + SKILL.md 联动为例</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="110" width="220" height="460" rx="12" fill="#1e293b"/>
+    <text x="150" y="148" text-anchor="middle" class="h2-light">大语言模型 (LLM)</text>
+    <text x="150" y="172" text-anchor="middle" class="small-muted">只认标准 Tool Calling</text>
+    <line x1="60" y1="190" x2="240" y2="190" stroke="#334155"/>
+
+    <rect x="58" y="212" width="184" height="96" rx="8" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="150" y="236" text-anchor="middle" class="badge" style="fill:#38bdf8">1. 读到 Skill 索引</text>
+    <text x="70" y="258" class="mono-sky">top-journal-figures</text>
+    <text x="70" y="278" class="small-light">命中任务 → 发出 read</text>
+    <text x="70" y="294" class="small-light">懒加载 SKILL.md 正文</text>
+
+    <rect x="58" y="330" width="184" height="108" rx="8" fill="#0f172a" stroke="#34d399"/>
+    <text x="150" y="354" text-anchor="middle" class="badge" style="fill:#34d399">2. 按 SOP 调 MCP</text>
+    <text x="70" y="376" class="mono-gold">tool_use:</text>
+    <text x="70" y="394" class="mono-mint">mcp__top-journal</text>
+    <text x="70" y="410" class="mono-mint">__search_templates</text>
+    <text x="70" y="428" class="small-muted">不知道底层是 MCP 进程</text>
+
+    <rect x="58" y="460" width="184" height="86" rx="8" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="150" y="484" text-anchor="middle" class="badge" style="fill:#fbbf24">3. 拿源码本地改编</text>
+    <text x="70" y="506" class="small-light">结合本地数据调用</text>
+    <text x="70" y="526" class="mono-gold">write / bash (Rscript)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="330" y="110" width="350" height="460" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="330" y="110" width="350" height="42" rx="12" fill="#2563eb"/>
+    <text x="505" y="137" text-anchor="middle" class="h2-light">狭义智能体内核（以 Pi v1.8.0 为例）</text>
+
+    <rect x="352" y="172" width="306" height="88" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="368" y="196" class="h3" style="fill:#1d4ed8">Tool Calling 适配层 (pi-ai)</text>
+    <text x="368" y="218" class="small">• 将内置工具与 MCP 工具统一转为 JSON Schema</text>
+    <text x="368" y="236" class="small">• 解析模型 stop_reason="tool_use" 并回填 tool_result</text>
+
+    <rect x="352" y="278" width="306" height="106" rx="8" fill="#fefce8" stroke="#eab308"/>
+    <text x="368" y="302" class="h3" style="fill:#854d0e">Skill 管理器 (core/skills.js)</text>
+    <text x="368" y="324" class="small">• 扫描 ~/.agents/skills/**/SKILL.md</text>
+    <text x="368" y="342" class="small">• 仅解析 Frontmatter 注入 &lt;available_skills&gt;</text>
+    <text x="368" y="364" class="mono" style="fill:#a16207">决定“懂不懂行业规矩与 SOP”</text>
+
+    <rect x="352" y="402" width="306" height="148" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="368" y="426" class="h3" style="fill:#065f46">MCP 客户端 (@earendil-works/pi-mcp)</text>
+    <text x="368" y="448" class="small">• 读取 ~/.pi/agent/mcp.json 配置</text>
+    <text x="368" y="466" class="small">• JSON-RPC 2.0: initialize → tools/list → tools/call</text>
+    <text x="368" y="484" class="small">• 自动加前缀 mcp__&lt;server&gt;__&lt;tool&gt;</text>
+    <text x="368" y="502" class="small">• 4 种暴露模式: direct / deferred / codemode / hidden</text>
+    <text x="368" y="530" class="mono" style="fill:#065f46">决定“能不能标准化连上外部软件”</text>
+  </g>
+
+  <line x1="260" y1="220" x2="328" y2="220" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <text x="294" y="210" text-anchor="middle" class="small" style="fill:#1d4ed8; font-weight:700">Tool Calling</text>
+
+  <g filter="url(#shadow)">
+    <rect x="760" y="110" width="400" height="148" rx="10" fill="#fefce8" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="760" y="110" width="400" height="34" rx="10" fill="#d97706"/>
+    <text x="960" y="132" text-anchor="middle" class="badge">Skill 实测：~/.agents/skills/top-journal-figures/SKILL.md</text>
+    <text x="776" y="166" class="mono">--- name: top-journal-figures ---</text>
+    <text x="776" y="186" class="small">• 1. 先检查用户本地数据列名与缺失值</text>
+    <text x="776" y="204" class="small">• 2. 调用 MCP preview_data → recommend_templates</text>
+    <text x="776" y="222" class="small">• 3. 严禁绕过 MCP 直读内部目录，严禁编造 p 值</text>
+    <text x="776" y="244" class="small" style="fill:#b45309; font-weight:700">定位：按需加载的专业 SOP 说明书</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="760" y="282" width="400" height="132" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="760" y="282" width="400" height="34" rx="10" fill="#059669"/>
+    <text x="960" y="304" text-anchor="middle" class="badge">MCP Server 1：Stdio 子进程模式 (top-journal-figures)</text>
+    <text x="776" y="338" class="mono">command: "node", args: [".../mcp-server/server.js"]</text>
+    <text x="776" y="360" class="small">• Pi 通过 crossSpawn 拉起子进程并建独立进程组</text>
+    <text x="776" y="378" class="small">• 经 stdin / stdout 管道按行收发 JSON-RPC 2.0 报文</text>
+    <text x="776" y="400" class="small" style="fill:#065f46; font-weight:700">适合：本机工具、脚本型服务、无端口冲突</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="760" y="438" width="400" height="132" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+    <rect x="760" y="438" width="400" height="34" rx="10" fill="#0891b2"/>
+    <text x="960" y="460" text-anchor="middle" class="badge">MCP Server 2：Streamable HTTP 模式 (plotcase)</text>
+    <text x="776" y="494" class="mono">url: "http://127.0.0.1:17890/mcp"</text>
+    <text x="776" y="516" class="small">• 常驻桌面软件 (PlotCase.app) 或远端云服务暴露端口</text>
+    <text x="776" y="534" class="small">• 经 HTTP POST + SSE 传输 JSON-RPC，支持 OAuth 鉴权</text>
+    <text x="776" y="556" class="small" style="fill:#155e75; font-weight:700">适合：常驻桌面应用、团队共享云端工具服务</text>
+  </g>
+
+  <path d="M 680 326 L 758 190" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 680 460 L 758 352" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+  <path d="M 680 500 L 758 504" stroke="#0891b2" stroke-width="2" fill="none" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <text x="720" y="424" text-anchor="middle" class="small" style="fill:#065f46; font-weight:700">JSON-RPC</text>
+
+</svg>

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670">
+
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #64748b; }
+    .h2 { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .h3 { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .h3-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+    .body { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+    .small-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #e2e8f0; }
+    .small-muted { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+    .small-gold { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #fde047; }
+    .small-mint { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #6ee7b7; }
+    .small-rose { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #fca5a5; }
+    .mono { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #1e293b; }
+    .mono-sky { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #38bdf8; }
+    .mono-mint { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #6ee7b7; }
+    .mono-gold { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #fde047; }
+    .badge { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect width="1200" height="670" fill="#f8fafc" rx="12"/>
+
+  <text x="40" y="46" class="title">第三层解剖：上下文工程与四款智能体记忆架构对比</text>
+  <text x="40" y="70" class="subtitle">解决 LLM 无状态与“上下文腐烂”的四大机制：静态前缀缓存、渐进式懒加载、三段式压缩、长短记忆分层</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="96" width="1120" height="236" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="60" y="126" class="h2">A. 每次请求发给大模型的上下文拼装结构（从静态到动态，死守 KV Cache 前缀）</text>
+
+    <rect x="60" y="144" width="248" height="102" rx="8" fill="#1e3a8a"/>
+    <text x="184" y="168" text-anchor="middle" class="badge">1. 静态系统前缀 (KV Cache 命中区)</text>
+    <text x="74" y="192" class="small-light">• preamble 角色声明</text>
+    <text x="74" y="210" class="small-light">• 工具 JSON Schema 列表</text>
+    <text x="74" y="230" class="mono-gold">cache_control 断点打在末尾</text>
+
+    <rect x="322" y="144" width="248" height="102" rx="8" fill="#0e7490"/>
+    <text x="446" y="168" text-anchor="middle" class="badge">2. 项目规范 + Skill 懒加载索引</text>
+    <text x="336" y="192" class="small-light">• AGENTS.md / CLAUDE.md</text>
+    <text x="336" y="210" class="small-light">• &lt;available_skills&gt; 目录卡片</text>
+    <text x="336" y="230" class="small-gold">仅含 name/desc/path，不含正文！</text>
+
+    <rect x="584" y="144" width="268" height="102" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="718" y="168" text-anchor="middle" class="h3" style="fill:#92400e">3. 压缩后的早期摘要 (Compaction)</text>
+    <text x="598" y="192" class="small" style="fill:#78350f">• 超限触发：tokens &gt; window - 16384</text>
+    <text x="598" y="210" class="small" style="fill:#78350f">• 历史探索浓缩为结构化交接备忘录</text>
+    <text x="598" y="230" class="mono" style="fill:#b45309">附 &lt;read-files&gt; &lt;modified-files&gt;</text>
+
+    <rect x="866" y="144" width="274" height="102" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="1003" y="168" text-anchor="middle" class="h3" style="fill:#065f46">4. 最近热对话区 (Append-Only)</text>
+    <text x="880" y="192" class="small" style="fill:#064e3b">• 原样保留最近 20,000 Tokens</text>
+    <text x="880" y="210" class="small" style="fill:#064e3b">• 工具输出限 50KB / 2000 行截断</text>
+    <text x="880" y="230" class="small" style="fill:#064e3b">• 最新一轮用户输入与报错堆栈</text>
+
+    <line x1="60" y1="274" x2="1136" y2="274" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="60" y="302" class="small" style="fill:#1e3a8a; font-weight:700">最稳定（降本 75%~90%，极速命中缓存）</text>
+    <text x="600" y="302" text-anchor="middle" class="small" style="fill:#b45309; font-weight:700">长任务自动折叠（防止上下文腐烂）</text>
+    <text x="1140" y="302" text-anchor="end" class="small" style="fill:#065f46; font-weight:700">最高注意力权重（只往末尾追加）</text>
+  </g>
+
+  <text x="40" y="372" class="h2">B. 本机四款真实狭义智能体的“短期记忆 + 长期记忆”落盘实测对比</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="390" width="264" height="248" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="40" y="390" width="264" height="38" rx="10" fill="#2563eb"/>
+    <text x="172" y="415" text-anchor="middle" class="badge">Pi (~/.pi/agent/)</text>
+    <text x="56" y="454" class="h3">极简 JSONL 树派</text>
+    <text x="56" y="480" class="small" style="fill:#1e40af; font-weight:700">短期记忆：</text>
+    <text x="56" y="498" class="mono">sessions/*.jsonl</text>
+    <text x="56" y="516" class="small">含 id/parentId 支持会话分叉</text>
+    <text x="56" y="544" class="small" style="fill:#1e40af; font-weight:700">长期记忆：</text>
+    <text x="56" y="562" class="mono">AGENTS.md + settings.json</text>
+    <text x="56" y="592" class="small">特点：零数据库、轻量透明、</text>
+    <text x="56" y="610" class="small">分支摘要可随时回溯</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="325" y="390" width="264" height="248" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="325" y="390" width="264" height="38" rx="10" fill="#059669"/>
+    <text x="457" y="415" text-anchor="middle" class="badge">OpenClaw (~/.openclaw/)</text>
+    <text x="341" y="454" class="h3">显式 Markdown 工作区派</text>
+    <text x="341" y="480" class="small" style="fill:#065f46; font-weight:700">短期记忆：</text>
+    <text x="341" y="498" class="mono">state/ &amp; 会话状态</text>
+    <text x="341" y="524" class="small" style="fill:#065f46; font-weight:700">长期记忆（Git 可版本化）：</text>
+    <text x="341" y="544" class="mono">SOUL.md / IDENTITY.md</text>
+    <text x="341" y="562" class="mono">USER.md / DREAMS.md</text>
+    <text x="341" y="580" class="mono">AGENTS.md / memory/</text>
+    <text x="341" y="610" class="small">特点：人类随时可打开直接纠偏</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="610" y="390" width="264" height="248" rx="10" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+    <rect x="610" y="390" width="264" height="38" rx="10" fill="#7c3aed"/>
+    <text x="742" y="415" text-anchor="middle" class="badge">Codex (~/.codex/)</text>
+    <text x="626" y="454" class="h3">SQLite 巩固流水线派</text>
+    <text x="626" y="480" class="small" style="fill:#5b21b6; font-weight:700">短期记忆：</text>
+    <text x="626" y="498" class="mono">state_5.sqlite (threads)</text>
+    <text x="626" y="524" class="small" style="fill:#5b21b6; font-weight:700">长期记忆：</text>
+    <text x="626" y="544" class="mono">memories_1.sqlite</text>
+    <text x="626" y="562" class="small">stage1_outputs → consolidation</text>
+    <text x="626" y="580" class="mono">goals_1.sqlite (长期目标)</text>
+    <text x="626" y="610" class="small">特点：结构化强，后台两阶段巩固</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="895" y="390" width="265" height="248" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="895" y="390" width="265" height="38" rx="10" fill="#d97706"/>
+    <text x="1027" y="415" text-anchor="middle" class="badge">Claude Code (~/.claude/)</text>
+    <text x="911" y="454" class="h3">项目隔离分层规则派</text>
+    <text x="911" y="480" class="small" style="fill:#b45309; font-weight:700">短期记忆：</text>
+    <text x="911" y="498" class="mono">projects/&lt;proj&gt;/*.jsonl</text>
+    <text x="911" y="516" class="mono">sessions/</text>
+    <text x="911" y="544" class="small" style="fill:#b45309; font-weight:700">长期记忆：</text>
+    <text x="911" y="562" class="mono">CLAUDE.md + history.jsonl</text>
+    <text x="911" y="592" class="small">特点：按代码仓库强隔离上下文，</text>
+    <text x="911" y="610" class="small">团队可通过 Git 共享工程规范</text>
+  </g>
+
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740">
+
+  <defs>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <style>
+    .title { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13px; fill: #64748b; }
+    .h2 { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .h2-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+    .h3 { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+    .h3-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+    .body { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 12.5px; fill: #334155; }
+    .small { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11px; fill: #475569; }
+    .small-light { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #e2e8f0; }
+    .small-muted { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+    .small-gold { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #fde047; }
+    .small-mint { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #6ee7b7; }
+    .small-rose { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; fill: #fca5a5; }
+    .mono { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #1e293b; }
+    .mono-sky { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #38bdf8; }
+    .mono-mint { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #6ee7b7; }
+    .mono-gold { font-family: Menlo, SF Mono, Monaco, monospace; font-size: 11px; fill: #fde047; }
+    .badge { font-family: PingFang SC, Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+  </style>
+
+  <rect width="1200" height="740" fill="#f8fafc" rx="12"/>
+<text x="40" y="46" class="title">狭义智能体（LLM-Native Agent）五层架构全景图</text>
+<text x="40" y="70" class="subtitle">基于本机 Pi v1.8.0、Codex、OpenClaw、Claude Code 与 Antigravity 源码实测归纳（右侧标注 Pi 对应模块）</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="95" width="880" height="106" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <rect x="40" y="95" width="10" height="106" rx="4" fill="#2563eb"/>
+    <rect x="64" y="109" width="136" height="26" rx="6" fill="#2563eb"/>
+    <text x="132" y="127" text-anchor="middle" class="badge">L1 交互层</text>
+    <text x="212" y="126" class="h3" style="fill:#2563eb">Interface Layer</text>
+    <rect x="614" y="109" width="292" height="24" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="760" y="125" text-anchor="middle" class="mono">@earendil-works/pi-tui</text>
+    <text x="64" y="159" class="body" font-weight="600">CLI / TUI（Pi、Claude Code、Codex）｜ AI IDE（Antigravity、Cursor）｜ 桌面端（WorkBuddy）｜ IM（OpenClaw）</text>
+    <text x="64" y="183" class="small">核心职责：事件订阅渲染、Diff 展示、中途纠偏 (Steering)、审批弹窗</text>
+  </g>
+<line x1="480" y1="201" x2="480" y2="217" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="219" width="880" height="106" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
+    <rect x="40" y="219" width="10" height="106" rx="4" fill="#7c3aed"/>
+    <rect x="64" y="233" width="136" height="26" rx="6" fill="#7c3aed"/>
+    <text x="132" y="251" text-anchor="middle" class="badge">L2 编排循环层</text>
+    <text x="212" y="250" class="h3" style="fill:#7c3aed">Orchestration &amp; Loop</text>
+    <rect x="614" y="233" width="292" height="24" rx="5" fill="#ffffff" stroke="#ddd6fe"/>
+    <text x="760" y="249" text-anchor="middle" class="mono">@earendil-works/pi-agent-core</text>
+    <text x="64" y="283" class="body" font-weight="600">双层 ReAct while 循环 ｜ 并行工具调用 (Promise.all) ｜ 任务规划 (Todo/Plan) ｜ 子智能体派生 (Subagent)</text>
+    <text x="64" y="307" class="small">核心职责：根据 LLM stopReason 驱动“推理→执行→观察→修正”自治闭环</text>
+  </g>
+<line x1="480" y1="325" x2="480" y2="341" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="343" width="880" height="106" rx="10" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.5"/>
+    <rect x="40" y="343" width="10" height="106" rx="4" fill="#0891b2"/>
+    <rect x="64" y="357" width="136" height="26" rx="6" fill="#0891b2"/>
+    <text x="132" y="375" text-anchor="middle" class="badge">L3 上下文与记忆层</text>
+    <text x="212" y="374" class="h3" style="fill:#0891b2">Context &amp; Memory</text>
+    <rect x="614" y="357" width="292" height="24" rx="5" fill="#ffffff" stroke="#a5f3fc"/>
+    <text x="760" y="373" text-anchor="middle" class="mono">system-prompt.js / compaction.js</text>
+    <text x="64" y="407" class="body" font-weight="600">XML 分槽拼装 ｜ KV Cache 前缀稳定 ｜ 渐进式懒加载 ｜ 三段式压缩 (Compaction) ｜ 长短记忆存储</text>
+    <text x="64" y="431" class="small">核心职责：对抗无状态与上下文腐烂（JSONL 树 / Markdown 工作区 / SQLite 巩固库）</text>
+  </g>
+<line x1="480" y1="449" x2="480" y2="465" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="467" width="880" height="106" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+    <rect x="40" y="467" width="10" height="106" rx="4" fill="#059669"/>
+    <rect x="64" y="481" width="136" height="26" rx="6" fill="#059669"/>
+    <text x="132" y="499" text-anchor="middle" class="badge">L4 标准接口层</text>
+    <text x="212" y="498" class="h3" style="fill:#059669">Standard Interfaces</text>
+    <rect x="614" y="481" width="292" height="24" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="760" y="497" text-anchor="middle" class="mono">pi-ai / pi-mcp / skills.js</text>
+    <text x="64" y="531" class="body" font-weight="600">Tool Calling (JSON Schema) ｜ MCP 协议 (Stdio / Streamable HTTP, JSON-RPC 2.0) ｜ Skills (SKILL.md)</text>
+    <text x="64" y="555" class="small">核心职责：统一多厂商 LLM 报文转换，解耦外部工具生态与领域 SOP 经验</text>
+  </g>
+<line x1="480" y1="573" x2="480" y2="589" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="591" width="880" height="106" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <rect x="40" y="591" width="10" height="106" rx="4" fill="#dc2626"/>
+    <rect x="64" y="605" width="136" height="26" rx="6" fill="#dc2626"/>
+    <text x="132" y="623" text-anchor="middle" class="badge">L5 执行与安全层</text>
+    <text x="212" y="622" class="h3" style="fill:#dc2626">Execution &amp; Sandbox</text>
+    <rect x="614" y="605" width="292" height="24" rx="5" fill="#ffffff" stroke="#fecaca"/>
+    <text x="760" y="621" text-anchor="middle" class="mono">bash.js / project-trust.js / pi-codemode</text>
+    <text x="64" y="655" class="body" font-weight="600">本地 Shell (独立进程组) ｜ 文件并发写锁 ｜ OS 内核沙盒 (Seatbelt/容器) ｜ WASM 微沙盒 ｜ 人工审批 HITL</text>
+    <text x="64" y="679" class="small">核心职责：输出截断 (50KB/2000行)、项目信任闸门、最小权限隔离与防提示词注入</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="955" y="95" width="205" height="236" rx="10" fill="#1e293b"/>
+    <text x="1057" y="128" text-anchor="middle" class="h2-light">大语言模型 (LLM)</text>
+    <text x="1057" y="150" text-anchor="middle" class="small-muted">唯一推理与决策大脑</text>
+    <line x1="975" y1="166" x2="1140" y2="166" stroke="#334155"/>
+    <text x="975" y="192" class="small-light">• Claude / GPT / Gemini</text>
+    <text x="975" y="214" class="small-light">• DeepSeek / Qwen / 混元</text>
+    <text x="975" y="244" class="small-gold">拔掉大模型插头后：</text>
+    <text x="975" y="266" class="small-light">左侧五层仅剩“空壳机甲”</text>
+    <text x="975" y="286" class="small-light">无法自主完成任何一步任务</text>
+    <text x="975" y="314" class="mono-sky">API: Messages + ToolUse</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="955" y="468" width="205" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="1057" y="500" text-anchor="middle" class="h2">外部环境与资源</text>
+    <text x="1057" y="522" text-anchor="middle" class="subtitle">Agent 实际改变的对象</text>
+    <line x1="975" y1="538" x2="1140" y2="538" stroke="#e2e8f0"/>
+    <text x="975" y="564" class="body">• 本地文件系统 / Git 仓库</text>
+    <text x="975" y="588" class="body">• 本地软件 (PlotCase / R)</text>
+    <text x="975" y="612" class="body">• 数据库 / 云端 SaaS API</text>
+    <text x="975" y="636" class="body">• 浏览器 / 终端进程</text>
+    <text x="975" y="660" class="body">• 其他子智能体 (Subagents)</text>
+    <text x="975" y="684" class="small" style="fill:#059669; font-weight:700">通过 L4 协议 + L5 沙盒受控访问</text>
+  </g>
+
+  <line x1="920" y1="268" x2="953" y2="215" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <line x1="920" y1="518" x2="953" y2="555" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+  <line x1="920" y1="642" x2="953" y2="620" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+</svg>
