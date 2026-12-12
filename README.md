@@ -55,6 +55,12 @@ python3 demo/run_weather_demo.py
 | [05-layer5-execution-security.md](./docs/05-layer5-execution-security.md) | **第五层：执行与安全层** | Pi `bash.js` 进程组强杀与 `50KB/2000行` 截断、`project-trust.js`、OS 内核沙盒、QuickJS WASM 微沙盒、分级 HITL 审批 |
 | [06-wechat-article-draft.md](./docs/06-wechat-article-draft.md) | **公众号科普长文成稿** | 可直接排版发布或拆分为上下篇的深度科普长文 |
 
+### 第二篇幅（差异篇）：同输入、同模型下的五大智能体实测与架构分水岭
+
+- **交互式对比网页**：[`part2.html`](./part2.html)（在线访问 `part2.html`，与 `index.html` 顶部/底部双向导航）
+- **深度分析长文**：[07-agent-harness-comparison.md](./docs/07-agent-harness-comparison.md)
+- **可复现最小测试靶标**：[`demo/harness_bench/`](./demo/harness_bench/)（`python3 demo/harness_bench/run_bench.py` 一键准备 5 个独立目录，对比 **Pi v1.9.1、OpenClaw 2026、Claude Code 2.1、Codex 0.175、Antigravity 1.5**，含 Pi vs OpenClaw 同跑 `deepseek/deepseek-flash` 严格控制变量实测）
+
 ### 全套高清图谱清单（`assets/`）
 
 - [`00-hero-ecosystem-banner.jpg`](./assets/00-hero-ecosystem-banner.jpg) — Pi 四向交互等距概念主图（Gemini 生成）
